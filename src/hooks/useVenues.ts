@@ -1,6 +1,7 @@
 import { useMemo, useState, useCallback } from "react";
-import type { Venue, TabType, SortBy } from "@/types";
-import { venues } from "@/data/venues";
+import type { TabType, SortBy } from "@/types";
+import type { Venue } from "@/data/schema";
+import { venues } from "@/data/schema";
 
 const MIN_SEARCH_LENGTH = 2;
 
