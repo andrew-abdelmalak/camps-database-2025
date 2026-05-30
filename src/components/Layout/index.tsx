@@ -1,54 +1,108 @@
+import { RefreshCw } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
+import { withBasePath } from "@/lib/utils";
 
 const LAST_UPDATED_LABEL = new Date().toLocaleDateString("ar-EG", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
+  year: "numeric",
+  month: "long",
+  day: "numeric",
 });
 
 interface HeaderProps {
-    venueCount: number;
-    searchQuery: string;
-    onSearchChange: (query: string) => void;
-    children?: React.ReactNode; // For tabs
+  venueCount: number;
+  searchQuery: string;
+  onSearchChange: (query: string) => void;
+  children?: React.ReactNode; // Filter tabs slot
 }
 
 export function Header({ venueCount, searchQuery, onSearchChange, children }: HeaderProps) {
-    return (
-        <header className="header">
-            {/* Row 1: Title + Subtitle + Count */}
-            <div className="header-centered">
-                <h1 className="header-title">{siteConfig.mainTitle}</h1>
-                <span className="header-subtitle">{siteConfig.churchName}</span>
-                <span className="header-stat">📍 {venueCount} بيت</span>
-            </div>
+  return (
+    <>
+      {/* Skip to main content — visible on focus for keyboard users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-sky-600 focus:text-white focus:rounded-xl focus:text-sm focus:font-semibold focus:shadow-lg"
+      >
+        تخطى إلى المحتوى الرئيسي
+      </a>
+      <header className="bg-white/95 backdrop-blur-xl rounded-2xl px-4 py-4 mb-4 shadow-[0_4px_24px_rgb(0_0_0/0.10)] border border-white/60">
+      {/* Branding row — logos on sides, title centered */}
+      <div className="relative flex items-center justify-center mb-3 min-h-[48px]">
+        {/* Scout logo — top-right (RTL: visually right = start) */}
+        <div className="absolute right-0 top-0">
+          <img
+            src={withBasePath("/images/branding/scout-logo.png")}
+            alt="مجموعة البطل الكشفية"
+            className="w-10 h-10 sm:w-12 sm:h-12 object-contain opacity-85"
+            draggable={false}
+            onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+          />
+        </div>
 
-            {/* Row 2: Search */}
-            <div style={{ marginTop: '10px' }}>
-                <input
-                    type="text"
-                    className="search-input"
-                    placeholder={siteConfig.searchPlaceholder}
-                    value={searchQuery}
-                    onChange={(e) => onSearchChange(e.target.value)}
-                />
-            </div>
+        {/* Church logo — top-left (RTL: visually left = end) */}
+        <div className="absolute left-0 top-0">
+          <img
+            src={withBasePath("/images/branding/church-logo.png")}
+            alt="كنيسة العذراء ومارجرجس بمدينتي"
+            className="w-10 h-10 sm:w-12 sm:h-12 object-contain opacity-85"
+            draggable={false}
+            onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+          />
+        </div>
 
-            {/* Tab Navigation (passed as children) */}
-            {children}
-        </header>
-    );
+        {/* Centered title block */}
+        <div className="flex flex-col items-center gap-1 px-14 text-center">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-tight font-[var(--font-heading)]">
+            ⛺ {siteConfig.mainTitle}
+          </h1>
+          <span className="text-xs text-slate-600 font-medium leading-tight">
+            {siteConfig.churchName}
+          </span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-sky-500 to-sky-600 shadow-sm mt-0.5">
+            📍 {venueCount} بيت
+          </span>
+        </div>
+      </div>
+
+      {/* Search input */}
+      <div className="relative mb-3">
+        <input
+          type="search"
+          inputMode="search"
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          className="w-full px-4 py-3 pr-10 border border-slate-200 rounded-xl text-sm bg-slate-50 placeholder:text-slate-400 outline-none transition-all focus:border-sky-400 focus:bg-white focus:ring-2 focus:ring-sky-400/20"
+          placeholder={siteConfig.searchPlaceholder}
+          value={searchQuery}
+          onChange={(e) => onSearchChange(e.target.value)}
+          dir="rtl"
+          aria-label="البحث في بيوت المعسكرات"
+        />
+        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-base">
+          🔍
+        </span>
+      </div>
+
+      {/* Filter tabs slot */}
+      {children}
+    </header>
+    </>
+  );
 }
 
 export function Footer() {
-    return (
-        <footer className="footer">
-            <p>{siteConfig.committeeName} {siteConfig.year} ⛺</p>
-            <p>{siteConfig.sortingDescription}</p>
-            <div className="last-updated">
-                <span>🔄</span>
-                <span>آخر تحديث: {LAST_UPDATED_LABEL}</span>
-            </div>
-        </footer>
-    );
+  return (
+    <footer className="py-8 text-center" role="contentinfo">
+      <p className="text-white/85 text-sm font-medium">
+        {siteConfig.committeeName} ⛺
+      </p>
+      <p className="text-white/65 text-xs mt-1">{siteConfig.sortingDescription}</p>
+      <div className="flex items-center justify-center gap-1.5 mt-2 text-white/55 text-xs">
+        <RefreshCw size={12} aria-hidden />
+        <span>آخر تحديث: {LAST_UPDATED_LABEL}</span>
+      </div>
+    </footer>
+  );
 }

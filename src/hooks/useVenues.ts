@@ -1,88 +1,97 @@
 import { useMemo, useState, useCallback } from "react";
-import type { Venue, TabType, SortBy } from "@/types";
-import { venues } from "@/data/venues";
+import { useSearchParams } from "react-router";
+import type { Venue } from "@/data/schema";
+import { venues } from "@/data/schema";
+import { getAllLocationAliases } from "@/config/locations.config";
 
 const MIN_SEARCH_LENGTH = 2;
 
-const getTabForVenue = (venue: Venue): TabType => (
-    venue.isFavorite ? "favorites" : "rest"
-);
+// Franco/Arabizi + Arabic full-text match
+const locationAliases = getAllLocationAliases();
 
-const matchesPublishedSearch = (venue: Venue, query: string): boolean => (
-    Boolean(venue.name && venue.name.includes(query))
-);
+const matchesSearch = (venue: Venue, query: string): boolean => {
+  if (!query) return true;
+  const q = query.toLowerCase();
+
+  // Name match (Arabic or English)
+  if (venue.name.toLowerCase().includes(q)) return true;
+
+  // Location match (direct Arabic or alias)
+  if (venue.location.includes(query)) return true;
+  const mappedLocation = locationAliases[q];
+  if (mappedLocation && venue.location === mappedLocation) return true;
+
+  return false;
+};
 
 export function useVenues() {
-    const [searchQuery, setSearchQuery] = useState("");
-    const [activeTab, setActiveTab] = useState<TabType>("favorites");
-    const sortBy: SortBy = "sortOrder";
+  const [searchParams, setSearchParams] = useSearchParams();
 
-    // Stage 1 parity keeps the published custom order fixed.
-    const sortedVenues = useMemo(() => {
-        const list = [...venues];
-        return list.sort((a, b) => a.sortOrder - b.sortOrder);
-    }, []);
+  const [searchQuery, setSearchQueryLocal] = useState(
+    () => searchParams.get("q") ?? "",
+  );
+  const [activeLocation, setActiveLocationLocal] = useState(
+    () => searchParams.get("loc") ?? "all",
+  );
 
-    // Filter by tab
-    const tabFilteredVenues = useMemo(() => {
-        if (activeTab === "favorites") {
-            return sortedVenues.filter((v) => v.isFavorite);
-        }
-        return sortedVenues.filter((v) => !v.isFavorite);
-    }, [sortedVenues, activeTab]);
+  // Sorted base list (custom sortOrder maintained)
+  const sortedVenues = useMemo(() => {
+    return [...venues].sort((a, b) => a.sortOrder - b.sortOrder);
+  }, []);
 
-    // Keep Stage 1 parity with the published app: simple venue-name search.
-    const filteredVenues = useMemo(() => {
-        const query = searchQuery.trim();
+  // Search filter
+  const searchFiltered = useMemo(() => {
+    const query = searchQuery.trim();
+    if (query.length < MIN_SEARCH_LENGTH) return sortedVenues;
+    return sortedVenues.filter((v) => matchesSearch(v, query));
+  }, [sortedVenues, searchQuery]);
 
-        if (query.length < MIN_SEARCH_LENGTH) {
-            return tabFilteredVenues;
-        }
+  // Location filter
+  const filteredVenues = useMemo(() => {
+    if (activeLocation === "all") return searchFiltered;
+    return searchFiltered.filter((v) => v.location === activeLocation);
+  }, [searchFiltered, activeLocation]);
 
-        return tabFilteredVenues.filter((v) => matchesPublishedSearch(v, query));
-    }, [tabFilteredVenues, searchQuery]);
+  // Update URL params + local state together
+  const setSearchQuery = useCallback(
+    (query: string) => {
+      setSearchQueryLocal(query);
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (query) next.set("q", query);
+          else next.delete("q");
+          return next;
+        },
+        { replace: true },
+      );
+    },
+    [setSearchParams],
+  );
 
-    // Tab counts (based on search if active)
-    const counts = useMemo(() => {
-        const query = searchQuery.trim();
-        const baseList = query.length >= MIN_SEARCH_LENGTH
-            ? sortedVenues.filter((v) => matchesPublishedSearch(v, query))
-            : sortedVenues;
+  const setActiveLocation = useCallback(
+    (location: string) => {
+      setActiveLocationLocal(location);
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (location && location !== "all") next.set("loc", location);
+          else next.delete("loc");
+          return next;
+        },
+        { replace: true },
+      );
+    },
+    [setSearchParams],
+  );
 
-        return {
-            favorites: baseList.filter((v) => v.isFavorite).length,
-            rest: baseList.filter((v) => !v.isFavorite).length,
-        };
-    }, [sortedVenues, searchQuery]);
-
-    // Auto-switch tabs when the current tab has no result but another tab does.
-    const handleSearchChange = useCallback((query: string) => {
-        setSearchQuery(query);
-
-        const trimmedQuery = query.trim();
-        if (trimmedQuery.length >= MIN_SEARCH_LENGTH) {
-            const currentTabMatches = sortedVenues.filter(
-                (v) => getTabForVenue(v) === activeTab && matchesPublishedSearch(v, trimmedQuery)
-            );
-            const allMatches = sortedVenues.filter((v) => matchesPublishedSearch(v, trimmedQuery));
-
-            if (currentTabMatches.length === 0 && allMatches.length > 0) {
-                const targetTab = getTabForVenue(allMatches[0]);
-                if (targetTab !== activeTab) {
-                    setActiveTab(targetTab);
-                }
-            }
-        }
-    }, [activeTab, sortedVenues]);
-
-    return {
-        venues: filteredVenues,
-        allVenues: venues,
-        counts,
-        searchQuery,
-        setSearchQuery: handleSearchChange,
-        activeTab,
-        setActiveTab,
-        sortBy,
-    };
+  return {
+    venues: filteredVenues,
+    allVenues: sortedVenues,
+    searchFiltered,
+    searchQuery,
+    setSearchQuery,
+    activeLocation,
+    setActiveLocation,
+  };
 }

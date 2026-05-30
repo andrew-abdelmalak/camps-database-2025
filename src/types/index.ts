@@ -94,8 +94,8 @@ export interface Venue {
     availability: Availability;    // Sparse - only actual bookings (Issue #3 fix)
 }
 
-// Matches the published app tabs: shortlisted venues and everything else.
-export type TabType = "favorites" | "rest";
+// Location tab — "all" or a specific Arabic location name from locationsConfig
+export type LocationTab = "all" | string;
 
 // Sort options
 export type SortBy = "sortOrder" | "name" | "location" | "price";
@@ -103,10 +103,12 @@ export type SortBy = "sortOrder" | "name" | "location" | "price";
 // Filter state
 export interface FilterState {
     search: string;
-    tab: TabType;
+    location: LocationTab;
     sortBy: SortBy;
-    locations: string[];
 }
+
+// Legacy alias kept for any remaining internal references
+export type TabType = LocationTab;
 
 // Carousel state for persistence
 export interface CarouselState {

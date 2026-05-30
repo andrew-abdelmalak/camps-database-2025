@@ -15,10 +15,10 @@ export const siteConfig = {
 
     // UI text
     pageTitle: "دليل بيوت المعسكرات",
-    mainTitle: "🏕️ بيوت المعسكرات",
+    mainTitle: "معسكرات",
     sortingDescription: "مرتب حسب القرب من مدينتي",
-    noResultsText: "😕 لا توجد نتائج",
-    searchPlaceholder: "🔍 بحث بالعربي أو English أو Franco...",
+    noResultsText: "لا توجد نتائج",
+    searchPlaceholder: "بحث بالعربي أو English أو Franco...",
 } as const;
 
 export type SiteConfig = typeof siteConfig;
