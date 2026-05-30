@@ -47,12 +47,20 @@ function writeCarouselStates(states: CarouselState) {
       JSON.stringify({ states, timestamp: Date.now() }),
     );
   } catch {
-    // Ignore private browsing / quota failures.
+    // Ignore private browsing / quota failures
   }
 }
 
 export function HomePage() {
-  const { venues, counts, searchQuery, setSearchQuery, activeTab, setActiveTab } = useVenues();
+  const {
+    venues,
+    allVenues,
+    searchFiltered,
+    searchQuery,
+    setSearchQuery,
+    activeLocation,
+    setActiveLocation,
+  } = useVenues();
 
   const [modalImages, setModalImages] = useState<string[]>([]);
   const [modalIndex, setModalIndex] = useState(0);
@@ -94,7 +102,7 @@ export function HomePage() {
 
   // Scroll-position persistence
   useEffect(() => {
-    let restoreId: number | null = null;
+    let restoreId: ReturnType<typeof setTimeout> | null = null;
 
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.scrollPosition);
@@ -105,7 +113,7 @@ export function HomePage() {
           typeof data.y === "number" &&
           Date.now() - data.timestamp < RESTORE_TTL_MS
         ) {
-          restoreId = window.setTimeout(() => window.scrollTo({ top: data.y }), 100);
+          restoreId = setTimeout(() => window.scrollTo({ top: data.y }), 100);
         }
       }
     } catch { /* ignore */ }
@@ -142,14 +150,19 @@ export function HomePage() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full max-w-[1600px] mx-auto px-4 py-4"
+      className="w-full max-w-[1600px] mx-auto px-3 sm:px-4 py-4 sm:py-5"
     >
       <Header
         venueCount={venues.length}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
       >
-        <FilterTabs activeTab={activeTab} onTabChange={setActiveTab} counts={counts} />
+        <FilterTabs
+          activeLocation={activeLocation}
+          onLocationChange={setActiveLocation}
+          venues={allVenues}
+          filteredCount={searchFiltered.length}
+        />
       </Header>
 
       <VenueGrid

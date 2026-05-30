@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronRight, ChevronLeft } from "lucide-react";
 import { cn, withBasePath } from "@/lib/utils";
@@ -19,6 +19,29 @@ export function ImageCarousel({
   onImageClick,
 }: ImageCarouselProps) {
   const safeIndex = images.length === 0 ? 0 : currentIndex % images.length;
+
+  // Touch swipe support
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || touchStartY.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    const dy = e.changedTouches[0].clientY - touchStartY.current;
+    // Only horizontal swipes (ignore vertical scroll)
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      // RTL: swipe left = next, swipe right = prev
+      if (dx < 0) onIndexChange(venueId, (safeIndex + 1) % images.length);
+      else onIndexChange(venueId, (safeIndex - 1 + images.length) % images.length);
+    }
+    touchStartX.current = null;
+    touchStartY.current = null;
+  };
 
   const loadedImages = useMemo(() => {
     if (images.length === 0) return new Set<number>();
@@ -53,8 +76,10 @@ export function ImageCarousel({
 
   return (
     <div
-      className="relative w-full aspect-[4/3] bg-slate-100 rounded-xl overflow-hidden mb-3"
+      className="relative w-full aspect-[4/3] bg-slate-100 rounded-xl overflow-hidden mb-3 select-none"
       data-venue={venueId}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
       {/* Slides */}
       <AnimatePresence mode="wait" initial={false}>
@@ -63,24 +88,25 @@ export function ImageCarousel({
           initial={{ opacity: 0, scale: 1.02 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.98 }}
-          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
           className="absolute inset-0"
         >
           {loadedImages.has(safeIndex) ? (
             <img
               src={withBasePath(images[safeIndex])}
-              alt={`${venueId} image ${safeIndex + 1}`}
+              alt={`${venueId} صورة ${safeIndex + 1}`}
               onClick={handleImageClick}
               className="w-full h-full object-cover cursor-pointer"
               loading="lazy"
+              draggable={false}
             />
           ) : (
-            <div className="w-full h-full shimmer" />
+            <div className="w-full h-full shimmer" aria-hidden />
           )}
         </motion.div>
       </AnimatePresence>
 
-      {/* Pre-load adjacent images invisibly */}
+      {/* Preload adjacent images */}
       {images.map((img, idx) =>
         loadedImages.has(idx) && idx !== safeIndex ? (
           <img
@@ -96,35 +122,41 @@ export function ImageCarousel({
 
       {images.length > 1 && (
         <>
+          {/* Prev (RTL: right side) */}
           <button
             onClick={goToPrev}
             className={cn(
               "absolute top-1/2 right-2 -translate-y-1/2 z-10",
-              "w-8 h-8 rounded-full bg-white/90 hover:bg-white",
+              "w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 active:bg-black/70",
               "flex items-center justify-center shadow-md",
               "transition-all duration-150 hover:scale-110",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white",
             )}
             aria-label="الصورة السابقة"
           >
-            <ChevronRight className="size-4 text-slate-700" />
+            <ChevronRight className="size-4 text-white" />
           </button>
 
+          {/* Next (RTL: left side) */}
           <button
             onClick={goToNext}
             className={cn(
               "absolute top-1/2 left-2 -translate-y-1/2 z-10",
-              "w-8 h-8 rounded-full bg-white/90 hover:bg-white",
+              "w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 active:bg-black/70",
               "flex items-center justify-center shadow-md",
               "transition-all duration-150 hover:scale-110",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white",
             )}
             aria-label="الصورة التالية"
           >
-            <ChevronLeft className="size-4 text-slate-700" />
+            <ChevronLeft className="size-4 text-white" />
           </button>
 
-          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/60 text-white px-3 py-1 rounded-full text-[11px] font-semibold">
+          {/* Counter */}
+          <div
+            className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/55 text-white px-3 py-1 rounded-full text-xs font-semibold pointer-events-none"
+            aria-label={`صورة ${safeIndex + 1} من ${images.length}`}
+          >
             {safeIndex + 1}/{images.length}
           </div>
         </>
