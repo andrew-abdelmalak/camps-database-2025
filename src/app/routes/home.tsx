@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
 import { motion } from "motion/react";
-import { Header, Footer } from "@/components/Layout";
+import { Header } from "@/components/Layout";
 import { FilterTabs } from "@/components/Search/FilterTabs";
 import { VenueGrid } from "@/components/Venue/VenueGrid";
 import { ImageModal } from "@/components/Media/ImageModal";
@@ -171,8 +171,6 @@ export function HomePage() {
         onCarouselChange={handleCarouselChange}
         onImageClick={handleImageClick}
       />
-
-      <Footer />
 
       <ImageModal
         images={modalImages}

@@ -17,7 +17,15 @@ interface HeaderProps {
 
 export function Header({ venueCount, searchQuery, onSearchChange, children }: HeaderProps) {
   return (
-    <header className="bg-white/95 backdrop-blur-xl rounded-2xl px-4 py-4 mb-4 shadow-[0_4px_24px_rgb(0_0_0/0.10)] border border-white/60">
+    <>
+      {/* Skip to main content — visible on focus for keyboard users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-sky-600 focus:text-white focus:rounded-xl focus:text-sm focus:font-semibold focus:shadow-lg"
+      >
+        تخطى إلى المحتوى الرئيسي
+      </a>
+      <header className="bg-white/95 backdrop-blur-xl rounded-2xl px-4 py-4 mb-4 shadow-[0_4px_24px_rgb(0_0_0/0.10)] border border-white/60">
       {/* Branding row — logos on sides, title centered */}
       <div className="relative flex items-center justify-center mb-3 min-h-[48px]">
         {/* Scout logo — top-right (RTL: visually right = start) */}
@@ -47,10 +55,10 @@ export function Header({ venueCount, searchQuery, onSearchChange, children }: He
           <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-tight font-[var(--font-heading)]">
             ⛺ {siteConfig.mainTitle}
           </h1>
-          <span className="text-[11px] sm:text-xs text-slate-500 font-medium leading-tight">
+          <span className="text-xs text-slate-600 font-medium leading-tight">
             {siteConfig.churchName}
           </span>
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-white bg-gradient-to-r from-sky-500 to-sky-600 shadow-sm mt-0.5">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-sky-500 to-sky-600 shadow-sm mt-0.5">
             📍 {venueCount} بيت
           </span>
         </div>
@@ -80,6 +88,7 @@ export function Header({ venueCount, searchQuery, onSearchChange, children }: He
       {/* Filter tabs slot */}
       {children}
     </header>
+    </>
   );
 }
 

@@ -29,7 +29,7 @@ function DetailSection({
 }) {
   return (
     <section className="py-4 border-b border-slate-100 last:border-b-0">
-      <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+      <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
         <span className="text-slate-400 [&>svg]:size-3.5">{icon}</span>
         {title}
       </h2>

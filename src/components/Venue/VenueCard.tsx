@@ -26,7 +26,7 @@ interface VenueCardProps {
 function SectionRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-start gap-3 py-3 border-b border-slate-100 last:border-b-0">
-      <span className="text-xs font-semibold text-slate-400 min-w-[56px] shrink-0 pt-0.5 leading-tight">
+      <span className="text-xs font-semibold text-slate-500 min-w-[56px] shrink-0 pt-0.5 leading-tight">
         {label}
       </span>
       <div className="flex flex-wrap gap-1.5 flex-1 justify-end">{children}</div>
@@ -118,9 +118,9 @@ export const VenueCard = memo(function VenueCard({
         style={headerStyle}
       >
         <div className="flex-1 min-w-0">
-          <h3 className="text-base font-bold text-white leading-snug [text-shadow:0_1px_2px_rgba(0,0,0,0.15)]">
+          <h2 className="text-base font-bold text-white leading-snug [text-shadow:0_1px_2px_rgba(0,0,0,0.15)]">
             {venue.name}
-          </h3>
+          </h2>
           {statusInfo && (
             <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-medium">
               {statusInfo.icon} {statusInfo.text}
@@ -168,7 +168,7 @@ export const VenueCard = memo(function VenueCard({
                   {phone.number}
                 </span>
                 {phone.name && (
-                  <span className="text-xs text-slate-400">{phone.name}</span>
+                  <span className="text-xs text-slate-500">{phone.name}</span>
                 )}
               </a>
             ))}
