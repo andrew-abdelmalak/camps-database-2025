@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router";
 import { RootLayout } from "@/app/routes/root";
 import { HomePage } from "@/app/routes/home";
 import { VenueDetailPage } from "@/app/routes/venue-detail";
+import { MealsPage } from "@/app/routes/meals";
 import { venues } from "@/data/schema";
 
 export const router = createBrowserRouter(
@@ -24,6 +25,10 @@ export const router = createBrowserRouter(
             }
             return venue;
           },
+        },
+        {
+          path: "meals",
+          Component: MealsPage,
         },
       ],
     },

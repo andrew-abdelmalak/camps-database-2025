@@ -1,6 +1,54 @@
 import { RefreshCw } from "lucide-react";
+import { NavLink } from "react-router";
+import { motion } from "motion/react";
 import { siteConfig } from "@/config/site.config";
-import { withBasePath } from "@/lib/utils";
+import { cn, withBasePath } from "@/lib/utils";
+
+const NAV_ITEMS = [
+  { to: "/", label: "🏕️ بيوت المعسكرات", end: true },
+  { to: "/meals", label: "🍽️ حاسبة الوجبات", end: false },
+] as const;
+
+// Persistent tab switcher between the venue directory and the meal
+// calculator — lives in RootLayout so it's visible on every page and
+// doesn't crossfade with page transitions.
+export function TopNav() {
+  return (
+    <nav
+      className="flex gap-1.5 bg-white/15 backdrop-blur-md rounded-2xl p-1.5 mb-4 max-w-md mx-auto"
+      aria-label="التنقل الرئيسي"
+    >
+      {NAV_ITEMS.map((item) => (
+        <NavLink
+          key={item.to}
+          to={item.to}
+          end={item.end}
+          className={({ isActive }) =>
+            cn(
+              "relative flex-1 text-center px-3 py-2 rounded-xl text-sm font-semibold transition-colors",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70",
+              isActive ? "text-sky-700" : "text-white/85 hover:text-white",
+            )
+          }
+        >
+          {({ isActive }) => (
+            <>
+              {isActive && (
+                <motion.span
+                  layoutId="top-nav-pill"
+                  className="absolute inset-0 rounded-xl bg-white shadow-sm"
+                  transition={{ type: "spring", stiffness: 400, damping: 35 }}
+                  aria-hidden
+                />
+              )}
+              <span className="relative">{item.label}</span>
+            </>
+          )}
+        </NavLink>
+      ))}
+    </nav>
+  );
+}
 
 const LAST_UPDATED_LABEL = new Date().toLocaleDateString("ar-EG", {
   year: "numeric",
@@ -18,13 +66,6 @@ interface HeaderProps {
 export function Header({ venueCount, searchQuery, onSearchChange, children }: HeaderProps) {
   return (
     <>
-      {/* Skip to main content — visible on focus for keyboard users */}
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-sky-600 focus:text-white focus:rounded-xl focus:text-sm focus:font-semibold focus:shadow-lg"
-      >
-        تخطى إلى المحتوى الرئيسي
-      </a>
       <header className="bg-white/95 backdrop-blur-xl rounded-2xl px-4 py-4 mb-4 shadow-[0_4px_24px_rgb(0_0_0/0.10)] border border-white/60">
       {/* Branding row — logos on sides, title centered */}
       <div className="relative flex items-center justify-center mb-3 min-h-[48px]">
