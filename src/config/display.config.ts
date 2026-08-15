@@ -115,6 +115,32 @@ export const formatAmenity = (key: string, count: number): string | null => {
         : `${amenity.icon} ${amenity.name}`;
 };
 
+// ── نوع الإقامة — أرض معسكر + مبيت (عدد السراير, عدد الغرف) ──────────────
+// Shared by VenueCard (Home Page Data) and VenueDetailPage so the grouping
+// stays identical in both places.
+export const formatCampground = (count: number | null | undefined, capacity: number | null | undefined): string | null => {
+    if (!count && !capacity) return null;
+    let text = "🏕️ أرض معسكر";
+    if (count && count > 1) text += ` (${count})`;
+    if (capacity) text += ` — يتسع لـ~${capacity} فرد`;
+    return text;
+};
+
+export const formatLodging = (beds: number | null | undefined, rooms: number | null | undefined): string | null => {
+    if (!beds && !rooms) return null;
+    const parts: string[] = [];
+    if (beds) parts.push(`~${beds} سرير`);
+    if (rooms) parts.push(rooms > 1 ? `${rooms} غرف` : "غرفة");
+    return `🛏️ مبيت — ${parts.join("، ")}`;
+};
+
+// عدد ملاعب (الحجم) — field count with an optional free-text size note
+export const formatFields = (count: number | undefined, size: string | null | undefined): string | null => {
+    const base = formatAmenity("fields", count ?? 0);
+    if (!base) return null;
+    return size ? `${base} (${size})` : base;
+};
+
 export const formatPrice = (amount: number | undefined, min: number | undefined, max: number | undefined, period?: string, includes?: string[]): string => {
     let text = '';
 

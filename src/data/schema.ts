@@ -88,6 +88,13 @@ export const AvailabilitySchema = z.record(z.string(), z.boolean().nullable());
 
 // ── Main venue schema ────────────────────────────────────────────────────────
 
+// ── Locked-in field structure ────────────────────────────────────────────────
+// Home Page Data + Details Section, as specified by the site owner. Every
+// field below is nullable — most venues won't have all of them filled in,
+// and the UI renders each conditionally. See VenueCard.tsx (Home Page Data)
+// and venue-detail.tsx (Details Section) for where these render.
+const nullableString = z.string().nullable().optional().transform(v => v ?? null);
+
 export const VenueSchema = z.object({
   id:           z.string().min(1),
   name:         z.string().min(1),
@@ -106,6 +113,19 @@ export const VenueSchema = z.object({
   details:      z.string().nullable(),
   images:       z.array(z.string()),
   availability: AvailabilitySchema,
+
+  // Home Page Data — الموقع بالتفصيل (فيلدز التانية زي التليفونات واللينكات
+  // ونوع الإقامة موجودة بالفعل فوق؛ دول بس اللي كانوا ناقصين)
+  locationDetails: nullableString,   // الموقع بالتفصيل
+  fieldsSize:      nullableString,   // حجم/تفاصيل الملاعب
+
+  // Details Section — تظهر في صفحة التفاصيل بس
+  minBookingSize:    z.number().nullable().optional().transform(v => v ?? null), // أقل عدد لحجز البيت كله
+  kitchenEquipment:  nullableString,  // تجهيزات المطبخ
+  bathroomCondition: nullableString,  // عدد الحمامات: تفاصيل + الحالة
+  hasHotWater:       z.boolean().nullable().optional().transform(v => v ?? null), // وجود مياه سخنة
+  roadAccess:        nullableString,  // سهولة الطريق
+  nearbyServices:    nullableString,  // الخدمات اللي جنب البيت
 });
 
 export const VenuesSchema = z.array(VenueSchema);

@@ -57,7 +57,15 @@
       "/images/1/00000591-PHOTO-2025-01-31-12-55-05.jpg",
       "/images/1/00000780-PHOTO-2025-02-15-18-03-28.jpg"
     ],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-2",
@@ -94,7 +102,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-3",
@@ -126,7 +142,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-4",
@@ -182,7 +206,15 @@
       "/images/4/00000143-PHOTO-2024-11-08-16-29-26.jpg",
       "/images/4/00000144-PHOTO-2024-11-08-16-29-26.jpg"
     ],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-5",
@@ -217,7 +249,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-6",
@@ -263,7 +303,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-7",
@@ -296,7 +344,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-8",
@@ -329,7 +385,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-9",
@@ -377,7 +441,15 @@
     "notesType": "warning",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-10",
@@ -414,7 +486,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-11",
@@ -491,7 +571,15 @@
       "/images/11/00000195-PHOTO-2024-11-08-16-33-20.jpg",
       "/images/11/00000196-PHOTO-2024-11-08-16-33-20.jpg"
     ],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-12",
@@ -549,7 +637,15 @@
     "notesType": "",
     "details": "350ج للمجموعات أكثر من 40 فرد (Full Board + 3 ساعات بيسين). 400ج للأفراد/العائلات (Full Board + بيسين طول اليوم). الأطفال 250ج. إيميل: kerokero574@gmail.com",
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-13",
@@ -577,7 +673,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-14",
@@ -605,7 +709,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-15",
@@ -641,7 +753,15 @@
     "notesType": "warning",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-16",
@@ -678,7 +798,15 @@
     "notesType": "",
     "details": "أرض كشفية رئيسية تشيل معسكر واحد. فيه باركينج ممكن يستخدم كأرض معسكر تانية.",
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-17",
@@ -781,7 +909,15 @@
       "/images/17/00000169-PHOTO-2024-11-08-16-31-12.jpg",
       "/images/17/00000170-PHOTO-2024-11-08-16-31-12.jpg"
     ],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-18",
@@ -830,7 +966,15 @@
     "notesType": "warning",
     "details": "تم الاتصال 8/1/2026.",
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-19",
@@ -877,7 +1021,15 @@
       "/images/20/00000579-PHOTO-2025-01-31-12-26-39.jpg",
       "/images/20/00000580-PHOTO-2025-01-31-12-26-39.jpg"
     ],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-20",
@@ -910,7 +1062,15 @@
     "notesType": "warning",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-21",
@@ -967,7 +1127,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-22",
@@ -1004,7 +1172,15 @@
     "notesType": "warning",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-23",
@@ -1045,7 +1221,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-24",
@@ -1078,7 +1262,15 @@
     "notesType": "warning",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-25",
@@ -1212,7 +1404,15 @@
       "/images/25/imgi_71_b7f498cf-02f8-4870-8317-8498c4f0ce32.jpg",
       "/images/25/imgi_72_54c15593-8dfc-49fc-9491-2a990d3ba562.jpg"
     ],
-    "availability": {}
+    "availability": {},
+    "locationDetails": "طريق مصر-اسكندرية الصحراوي عند 150كم (خلف مزارع دينا)، 50كم بعد البوابات = نص ساعة من القاهرة",
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-26",
@@ -1311,7 +1511,15 @@
       "/images/26/73395343_1218714651669691_8561821170599460864_n.jpg",
       "/images/26/74480501_1218704105004079_8575582464859176960_n.jpg"
     ],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": "4 حمامات رجالي + 4 حمامات حريمي",
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-27",
@@ -1343,7 +1551,15 @@
     "notesType": "warning",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-28",
@@ -1377,7 +1593,15 @@
     "notesType": "warning",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-29",
@@ -1435,7 +1659,15 @@
     "notesType": "warning",
     "details": "تم الاتصال 8/1/2026. البيت بيتقفل عليكم.",
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-30",
@@ -1482,7 +1714,15 @@
     "notesType": "",
     "details": "تم الاتصال 8/1/2026. مناسب للرحلات الخلوية والمعسكرات الروحية. خدمات قريبة: فرنة، صيدلية، سوبر ماركت، مطعم، بنزينة (أقل من 1 كم مشي).",
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": "قبل دير البراموس بـ4 كيلو",
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": "فرنة، صيدلية، سوبر ماركت، مطعم، بنزينة (أقل من 1 كم مشي)"
   },
   {
     "id": "venue-31",
@@ -1530,7 +1770,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-32",
@@ -1563,7 +1811,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-33",
@@ -1596,7 +1852,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-34",
@@ -1624,7 +1888,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-35",
@@ -1653,7 +1925,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-36",
@@ -1692,7 +1972,15 @@
     "notesType": "",
     "details": "ممكن توفير طباخ (خامات عليك). إيجار المطبخ حسب العدد. متاح باكيدج: شاليه بمطبخ + غرف + خيم عالبحر.",
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": "ممكن توفير طباخ (الخامات على حسابكم)",
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-37",
@@ -1721,7 +2009,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-38",
@@ -1754,7 +2050,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-39",
@@ -1787,7 +2091,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-40",
@@ -1840,7 +2152,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-41",
@@ -1905,7 +2225,15 @@
       "/images/44/00000037-PHOTO-2024-11-04-15-21-48.jpg",
       "/images/44/00000038-PHOTO-2024-11-04-15-21-48.jpg"
     ],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-42",
@@ -1964,7 +2292,15 @@
       "/images/5/00000251-PHOTO-2024-11-29-23-03-28.jpg",
       "/images/5/00000252-PHOTO-2024-11-29-23-03-29.jpg"
     ],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": "3-4 حمامات ولاد + 3-4 بنات + 4 شاور",
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-43",
@@ -1997,7 +2333,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-44",
@@ -2062,7 +2406,15 @@
     "notesType": "",
     "details": "تم الاتصال 8/1/2026.",
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-45",
@@ -2139,7 +2491,15 @@
       "/images/28/00000506-PHOTO-2025-01-28-06-19-02.jpg",
       "/images/28/00000507-PHOTO-2025-01-28-06-19-02.jpg"
     ],
-    "availability": {}
+    "availability": {},
+    "locationDetails": "على بعد 500 متر من دير أنبا بيشوي",
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": "أدوات متميزة + شواية",
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-46",
@@ -2168,7 +2528,15 @@
     "notesType": "warning",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-47",
@@ -2211,7 +2579,15 @@
     "notesType": "",
     "details": "مطبخ بدون أواني (عيون بوتاجاز + تلاجة + ديب فريزر). حمامات أولادي وبناتي بكبائن شاور.",
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": "بدون أواني — عيون بوتاجاز + تلاجة + ديب فريزر",
+    "bathroomCondition": "حمامات أولادي وبناتي، بكبائن شاور",
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-48",
@@ -2246,7 +2622,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": 40,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-49",
@@ -2287,7 +2671,15 @@
     "notesType": "warning",
     "details": "في شهر 7 فيه شيف في المطبخ (بيعمل فطار/غدا/عشا + غسيل مواعين).",
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": "فيه شيف بيعمل الوجبات وغسيل المواعين (شهر 7)",
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-50",
@@ -2310,7 +2702,15 @@
     "notesType": "warning",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-51",
@@ -2339,7 +2739,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-52",
@@ -2392,7 +2800,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-53",
@@ -2437,7 +2853,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": "10 دقائق بالأتوبيس للأديرة",
+    "nearbyServices": null
   },
   {
     "id": "venue-54",
@@ -2485,7 +2909,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-55",
@@ -2536,7 +2968,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-56",
@@ -2587,7 +3027,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-57",
@@ -2643,7 +3091,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": "بجوار الجولف السليمانية، أول طريق مصر اسكندرية الصحراوي",
+    "fieldsSize": null,
+    "minBookingSize": 50,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-58",
@@ -2687,7 +3143,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": "منطقة الليدو، شاطئ العوام",
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": "فيه شيف مسؤول عن المطبخ، وجبات متاحة",
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-59",
@@ -2731,7 +3195,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": "أمام البحر مباشرة، بالقرب من دير أنبا بولا وأنبا أنطونيوس",
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-60",
@@ -2781,7 +3253,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-61",
@@ -2805,7 +3285,15 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   },
   {
     "id": "venue-62",
@@ -2829,6 +3317,14 @@
     "notesType": "",
     "details": null,
     "images": [],
-    "availability": {}
+    "availability": {},
+    "locationDetails": null,
+    "fieldsSize": null,
+    "minBookingSize": null,
+    "kitchenEquipment": null,
+    "bathroomCondition": null,
+    "hasHotWater": null,
+    "roadAccess": null,
+    "nearbyServices": null
   }
 ]

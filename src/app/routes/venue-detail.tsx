@@ -1,17 +1,22 @@
 import { useState, useCallback } from "react";
 import { useLoaderData, Link } from "react-router";
 import { motion } from "motion/react";
-import { ArrowRight, MapPin, Phone, ExternalLink, DollarSign, Users, Wrench } from "lucide-react";
+import {
+  ArrowRight, MapPin, Phone, ExternalLink, Home, Sparkles,
+  DollarSign, Users, ChefHat, ShowerHead, Signpost, Store,
+} from "lucide-react";
 import { cn, withBasePath } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ImageModal } from "@/components/Media/ImageModal";
 import { getLocationGradient } from "@/config/locations.config";
 import {
-  CAPACITY_TYPES,
   LINK_DISPLAY,
   PRICE_TYPES,
   formatAmenity,
+  formatCampground,
+  formatFields,
+  formatLodging,
   formatPrice,
   STATUS_DISPLAY,
 } from "@/config/display.config";
@@ -53,11 +58,20 @@ export function VenueDetailPage() {
 
   const statusInfo = venue.statusCode ? STATUS_DISPLAY[venue.statusCode] : null;
 
-  const amenityItems = Object.entries(venue.amenities).flatMap(([key, count]) => {
-    const text = formatAmenity(key, count);
-    return text ? [{ key: `${key}-${count}`, text }] : [];
-  });
+  // ── Home Page Data (same fields/order as VenueCard) ──────────
+  const campground = formatCampground(venue.amenities.campground, venue.capacity?.camping);
+  const lodging = formatLodging(venue.capacity?.beds, venue.amenities.rooms);
 
+  const facilityItems = [
+    { key: "ac", text: formatAmenity("ac", venue.amenities.ac ?? 0) },
+    { key: "halls", text: formatAmenity("halls", venue.amenities.halls ?? 0) },
+    { key: "pergolas", text: formatAmenity("pergolas", venue.amenities.pergolas ?? 0) },
+    { key: "church", text: formatAmenity("church", venue.amenities.church ?? 0) },
+    { key: "fields", text: formatFields(venue.amenities.fields, venue.fieldsSize) },
+    { key: "pools", text: formatAmenity("pools", venue.amenities.pools ?? 0) },
+  ].filter((item): item is { key: string; text: string } => item.text !== null);
+
+  // ── Details Section — أقل عدد, الأسعار, تجهيزات المطبخ, الحمامات, الطريق, الخدمات ──
   const priceBadges = venue.pricing
     ? Object.entries(venue.pricing).flatMap(([priceType, priceInfo]) => {
         if (!priceInfo) return [];
@@ -74,15 +88,15 @@ export function VenueDetailPage() {
       })
     : [];
 
-  const capacityBadges = venue.capacity
-    ? Object.entries(venue.capacity).flatMap(([type, value]) => {
-        if (value === null) return [];
-        const info = CAPACITY_TYPES[type];
-        return info
-          ? [{ key: `${type}-${value}`, badge: `${info.label}: ~${value} ${info.unit}` }]
-          : [];
-      })
-    : [];
+  const kitchenNote = formatAmenity("kitchen", venue.amenities.kitchen ?? 0);
+  const hasKitchenInfo = kitchenNote || venue.kitchenEquipment;
+
+  const bathroomCount = formatAmenity("bathrooms", venue.amenities.bathrooms ?? 0);
+  const hotWaterNote =
+    venue.hasHotWater === true ? "🔥 فيه مياه سخنة"
+    : venue.hasHotWater === false ? "🚫 من غير مياه سخنة"
+    : null;
+  const hasBathroomInfo = bathroomCount || venue.bathroomCondition || hotWaterNote;
 
   return (
     <motion.div
@@ -186,7 +200,18 @@ export function VenueDetailPage() {
         {/* Details body */}
         <div className="px-5 py-2 pb-5">
 
-          {/* Phones */}
+          {/* ── Home Page Data ──────────────────────────────────── */}
+
+          {/* الموقع (بالتفصيل) */}
+          {(venue.locationDetails || venue.location) && (
+            <DetailSection icon={<MapPin />} title="الموقع">
+              <p className="text-sm text-slate-700 leading-relaxed">
+                {venue.locationDetails ?? venue.location}
+              </p>
+            </DetailSection>
+          )}
+
+          {/* أرقام التليفونات */}
           {venue.phones.length > 0 && (
             <DetailSection icon={<Phone />} title="التليفون">
               <div className="flex flex-wrap gap-2">
@@ -208,7 +233,7 @@ export function VenueDetailPage() {
             </DetailSection>
           )}
 
-          {/* Links */}
+          {/* لينكات */}
           {venue.links.length > 0 && (
             <DetailSection icon={<ExternalLink />} title="اللينكات">
               <div className="flex flex-wrap gap-2">
@@ -230,7 +255,52 @@ export function VenueDetailPage() {
             </DetailSection>
           )}
 
-          {/* Pricing */}
+          {/* نوع الإقامة — أرض معسكر (العدد) - مبيت (عدد السراير, عدد الغرف) */}
+          {(campground || lodging) && (
+            <DetailSection icon={<Home />} title="نوع الإقامة">
+              <div className="flex flex-wrap gap-2">
+                {campground && (
+                  <span className="inline-flex items-center px-3 py-1.5 bg-slate-100 rounded-lg text-sm text-slate-700">
+                    {campground}
+                  </span>
+                )}
+                {lodging && (
+                  <span className="inline-flex items-center px-3 py-1.5 bg-slate-100 rounded-lg text-sm text-slate-700">
+                    {lodging}
+                  </span>
+                )}
+              </div>
+            </DetailSection>
+          )}
+
+          {/* تكييف / قاعات / برجولات / كنيسة / ملاعب / حمام سباحة */}
+          {facilityItems.length > 0 && (
+            <DetailSection icon={<Sparkles />} title="المرافق">
+              <div className="flex flex-wrap gap-2">
+                {facilityItems.map(({ key, text }) => (
+                  <span
+                    key={key}
+                    className="inline-flex items-center px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm text-slate-700 transition-colors"
+                  >
+                    {text}
+                  </span>
+                ))}
+              </div>
+            </DetailSection>
+          )}
+
+          {/* ── Details Section ─────────────────────────────────── */}
+
+          {/* أقل عدد لحجز البيت كله */}
+          {venue.minBookingSize !== null && (
+            <DetailSection icon={<Users />} title="أقل عدد لحجز البيت كله">
+              <p className="text-sm text-slate-700">
+                لازم يكون معاكم على الأقل <strong>{venue.minBookingSize}</strong> فرد لحجز البيت بالكامل.
+              </p>
+            </DetailSection>
+          )}
+
+          {/* سعر المبيت - أسعار الوجبات - سعر مطبخ (كل الأسعار مجمعة) */}
           {priceBadges.length > 0 && (
             <DetailSection icon={<DollarSign />} title="الأسعار">
               <div className="flex flex-wrap gap-2">
@@ -241,30 +311,54 @@ export function VenueDetailPage() {
             </DetailSection>
           )}
 
-          {/* Capacity */}
-          {capacityBadges.length > 0 && (
-            <DetailSection icon={<Users />} title="السعة">
-              <div className="flex flex-wrap gap-2">
-                {capacityBadges.map(({ key, badge }) => (
-                  <Badge key={key} variant="sky" className="text-sm px-3 py-1.5">{badge}</Badge>
-                ))}
+          {/* تجهيزات المطبخ */}
+          {hasKitchenInfo && (
+            <DetailSection icon={<ChefHat />} title="تجهيزات المطبخ">
+              <div className="flex flex-col gap-1.5">
+                {kitchenNote && (
+                  <span className="inline-flex items-center self-start px-3 py-1.5 bg-slate-100 rounded-lg text-sm text-slate-700">
+                    {kitchenNote}
+                  </span>
+                )}
+                {venue.kitchenEquipment && (
+                  <p className="text-sm text-slate-700 leading-relaxed">{venue.kitchenEquipment}</p>
+                )}
               </div>
             </DetailSection>
           )}
 
-          {/* Amenities */}
-          {amenityItems.length > 0 && (
-            <DetailSection icon={<Wrench />} title="المرافق">
-              <div className="flex flex-wrap gap-2">
-                {amenityItems.map(({ key, text }) => (
-                  <span
-                    key={key}
-                    className="inline-flex items-center px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm text-slate-700 transition-colors"
-                  >
-                    {text}
+          {/* عدد الحمامات (تفاصيل + الحالة) - وجود مياه سخنة */}
+          {hasBathroomInfo && (
+            <DetailSection icon={<ShowerHead />} title="الحمامات">
+              <div className="flex flex-wrap items-center gap-2">
+                {bathroomCount && (
+                  <span className="inline-flex items-center px-3 py-1.5 bg-slate-100 rounded-lg text-sm text-slate-700">
+                    {bathroomCount}
                   </span>
-                ))}
+                )}
+                {hotWaterNote && (
+                  <span className="inline-flex items-center px-3 py-1.5 bg-slate-100 rounded-lg text-sm text-slate-700">
+                    {hotWaterNote}
+                  </span>
+                )}
               </div>
+              {venue.bathroomCondition && (
+                <p className="text-sm text-slate-700 leading-relaxed mt-1.5">{venue.bathroomCondition}</p>
+              )}
+            </DetailSection>
+          )}
+
+          {/* سهولة الطريق */}
+          {venue.roadAccess && (
+            <DetailSection icon={<Signpost />} title="سهولة الطريق">
+              <p className="text-sm text-slate-700 leading-relaxed">{venue.roadAccess}</p>
+            </DetailSection>
+          )}
+
+          {/* الخدمات اللي جنب البيت */}
+          {venue.nearbyServices && (
+            <DetailSection icon={<Store />} title="الخدمات اللي جنب البيت">
+              <p className="text-sm text-slate-700 leading-relaxed">{venue.nearbyServices}</p>
             </DetailSection>
           )}
 
@@ -287,7 +381,7 @@ export function VenueDetailPage() {
             </div>
           )}
 
-          {/* Details */}
+          {/* Extra free-text details not yet categorized above */}
           {venue.details && (
             <div className="px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-600 leading-relaxed mt-2">
               {venue.details}

@@ -4,14 +4,13 @@ import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Venue } from "@/data/schema";
 import { ImageCarousel } from "@/components/Media/ImageCarousel";
-import { Badge } from "@/components/ui/badge";
 import { getLocationGradient } from "@/config/locations.config";
 import {
-  CAPACITY_TYPES,
   LINK_DISPLAY,
-  PRICE_TYPES,
   formatAmenity,
-  formatPrice,
+  formatCampground,
+  formatFields,
+  formatLodging,
   STATUS_DISPLAY,
 } from "@/config/display.config";
 
@@ -34,50 +33,38 @@ function SectionRow({ label, children }: { label: string; children: React.ReactN
   );
 }
 
-// ── Sub-sections ─────────────────────────────────────────────
-function PriceSection({ pricing }: { pricing: Venue["pricing"] }) {
-  if (!pricing) return null;
-  const badges = Object.entries(pricing).flatMap(([priceType, priceInfo]) => {
-    if (!priceInfo) return [];
-    const formatted = formatPrice(
-      priceInfo.amount,
-      priceInfo.min,
-      priceInfo.max,
-      priceInfo.period,
-      priceInfo.includes,
-    );
-    if (!formatted) return [];
-    const label = PRICE_TYPES[priceType] ?? "";
-    return [{ key: `${priceType}-${formatted}`, text: label ? `${label}: ${formatted}` : formatted }];
-  });
-  if (badges.length === 0) return null;
+// ── نوع الإقامة — أرض معسكر + مبيت (عدد السراير, عدد الغرف) ────────────
+function AccommodationSection({ capacity, amenities }: { capacity: Venue["capacity"]; amenities: Venue["amenities"] }) {
+  const campground = formatCampground(amenities.campground, capacity?.camping);
+  const lodging = formatLodging(capacity?.beds, amenities.rooms);
+  if (!campground && !lodging) return null;
   return (
-    <SectionRow label="💰 السعر">
-      {badges.map(({ key, text }) => <Badge key={key} variant="warning">{text}</Badge>)}
+    <SectionRow label="نوع الإقامة">
+      {campground && (
+        <span className="inline-flex items-center px-2.5 py-1.5 bg-slate-100 rounded-lg text-xs text-slate-700">
+          {campground}
+        </span>
+      )}
+      {lodging && (
+        <span className="inline-flex items-center px-2.5 py-1.5 bg-slate-100 rounded-lg text-xs text-slate-700">
+          {lodging}
+        </span>
+      )}
     </SectionRow>
   );
 }
 
-function CapacitySection({ capacity }: { capacity: Venue["capacity"] }) {
-  if (!capacity) return null;
-  const badges = Object.entries(capacity).flatMap(([type, value]) => {
-    if (value === null) return [];
-    const info = CAPACITY_TYPES[type];
-    return info ? [{ key: `${type}-${value}`, text: `${info.label}: ~${value} ${info.unit}` }] : [];
-  });
-  if (badges.length === 0) return null;
-  return (
-    <SectionRow label="👥 السعة">
-      {badges.map(({ key, text }) => <Badge key={key} variant="sky">{text}</Badge>)}
-    </SectionRow>
-  );
-}
+// ── تكييف / قاعات / برجولات / كنيسة / ملاعب / حمام سباحة ────────────────
+function FacilitiesSection({ amenities, fieldsSize }: { amenities: Venue["amenities"]; fieldsSize: string | null }) {
+  const items = [
+    { key: "ac", text: formatAmenity("ac", amenities.ac ?? 0) },
+    { key: "halls", text: formatAmenity("halls", amenities.halls ?? 0) },
+    { key: "pergolas", text: formatAmenity("pergolas", amenities.pergolas ?? 0) },
+    { key: "church", text: formatAmenity("church", amenities.church ?? 0) },
+    { key: "fields", text: formatFields(amenities.fields, fieldsSize) },
+    { key: "pools", text: formatAmenity("pools", amenities.pools ?? 0) },
+  ].filter((item): item is { key: string; text: string } => item.text !== null);
 
-function AmenitiesSection({ amenities }: { amenities: Venue["amenities"] }) {
-  const items = Object.entries(amenities).flatMap(([key, count]) => {
-    const text = formatAmenity(key, count);
-    return text ? [{ key: `${key}-${count}`, text }] : [];
-  });
   if (items.length === 0) return null;
   return (
     <div className="flex flex-wrap gap-1.5 py-3 border-b border-slate-100">
@@ -137,7 +124,7 @@ export const VenueCard = memo(function VenueCard({
         </Link>
       </div>
 
-      {/* Card body */}
+      {/* Card body — locked Home Page Data structure */}
       <div className="px-4 py-3 flex-1">
         {/* Carousel */}
         {venue.images.length > 0 && (
@@ -150,12 +137,14 @@ export const VenueCard = memo(function VenueCard({
           />
         )}
 
-        {/* Location row */}
+        {/* الموقع (بالتفصيل) */}
         <SectionRow label="📍 الموقع">
-          <span className="text-sm text-slate-800 font-medium">{venue.location}</span>
+          <span className="text-sm text-slate-800 font-medium">
+            {venue.locationDetails ?? venue.location}
+          </span>
         </SectionRow>
 
-        {/* Phones */}
+        {/* أرقام التليفونات */}
         {venue.phones.length > 0 && (
           <SectionRow label="📞 التليفون">
             {venue.phones.map((phone) => (
@@ -175,7 +164,7 @@ export const VenueCard = memo(function VenueCard({
           </SectionRow>
         )}
 
-        {/* Links */}
+        {/* لينكات */}
         {venue.links.length > 0 && (
           <SectionRow label="🔗 اللينكات">
             {venue.links.map((link) => {
@@ -195,9 +184,11 @@ export const VenueCard = memo(function VenueCard({
           </SectionRow>
         )}
 
-        <PriceSection pricing={venue.pricing} />
-        <CapacitySection capacity={venue.capacity} />
-        <AmenitiesSection amenities={venue.amenities} />
+        {/* نوع الإقامة — أرض معسكر (العدد) - مبيت (عدد السراير, عدد الغرف) */}
+        <AccommodationSection capacity={venue.capacity} amenities={venue.amenities} />
+
+        {/* تكييف / قاعات / برجولات / كنيسة / ملاعب / حمام سباحة */}
+        <FacilitiesSection amenities={venue.amenities} fieldsSize={venue.fieldsSize} />
 
         {/* Notes */}
         {venue.notes && (
@@ -215,13 +206,6 @@ export const VenueCard = memo(function VenueCard({
             )}
           >
             {venue.notes}
-          </div>
-        )}
-
-        {/* Details */}
-        {venue.details && (
-          <div className="px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 leading-relaxed mt-2">
-            {venue.details}
           </div>
         )}
       </div>
