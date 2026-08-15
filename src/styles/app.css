@@ -167,3 +167,65 @@ body {
   outline: 2px solid var(--color-sky-500);
   outline-offset: 2px;
 }
+
+/* ── Reduced motion ──────────────────────────────────────
+   Motion-driven (JS) animations are handled by <MotionConfig
+   reducedMotion="user"> at the app root. This block covers the
+   plain-CSS transitions/keyframes Motion doesn't touch: hover/press
+   states, the skeleton shimmer, and smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ── Reduced transparency ─────────────────────────────────
+   Swap translucent, blurred surfaces for solid ones. Targets the
+   exact Tailwind utility classes used for glass materials in the
+   header and image lightbox. */
+@media (prefers-reduced-transparency: reduce) {
+  .backdrop-blur-xl,
+  .backdrop-blur-sm {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .bg-white\/95 {
+    background-color: #ffffff !important;
+  }
+
+  .bg-black\/92,
+  .bg-black\/90 {
+    background-color: #050505 !important;
+  }
+}
+
+/* ── Increased contrast ───────────────────────────────────
+   Strengthen focus rings and low-contrast structural borders for
+   users who request more contrast at the OS level. Additive only —
+   the default palette is unaffected. */
+@media (prefers-contrast: more) {
+  :focus-visible {
+    outline-width: 3px;
+    outline-offset: 3px;
+  }
+
+  .border-slate-200,
+  .border-slate-200\/60,
+  .border-slate-100 {
+    border-color: var(--color-slate-400) !important;
+  }
+
+  .border-white\/60 {
+    border-color: rgba(255, 255, 255, 0.9) !important;
+  }
+}

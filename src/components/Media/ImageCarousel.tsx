@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useRef } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import { ChevronRight, ChevronLeft } from "lucide-react";
 import { cn, withBasePath } from "@/lib/utils";
 
@@ -11,6 +11,32 @@ interface ImageCarouselProps {
   onImageClick?: (images: string[], index: number, venueId: string) => void;
 }
 
+// Directional slide: the exiting slide continues in the drag/nav direction
+// instead of hard-cutting, so motion stays spatially consistent with the
+// gesture that triggered it.
+const SLIDE_OFFSET = 60;
+const slideVariants = {
+  enter: (direction: number) => ({
+    opacity: 0,
+    x: direction > 0 ? SLIDE_OFFSET : -SLIDE_OFFSET,
+    pointerEvents: "none" as const,
+  }),
+  center: { opacity: 1, x: 0, pointerEvents: "auto" as const },
+  // pointerEvents: "none" the instant a slide starts exiting — otherwise a
+  // fast second swipe can land on the still-mounted outgoing slide instead
+  // of the new current one, fighting its own exit animation for the same
+  // drag gesture and leaving it stuck mid-transition.
+  exit: (direction: number) => ({
+    opacity: 0,
+    x: direction > 0 ? -SLIDE_OFFSET : SLIDE_OFFSET,
+    pointerEvents: "none" as const,
+  }),
+};
+
+const SWIPE_OFFSET_THRESHOLD = 80;
+const SWIPE_VELOCITY_THRESHOLD = 8000;
+const swipePower = (offset: number, velocity: number) => Math.abs(offset) * velocity;
+
 export function ImageCarousel({
   images,
   venueId,
@@ -20,28 +46,10 @@ export function ImageCarousel({
 }: ImageCarouselProps) {
   const safeIndex = images.length === 0 ? 0 : currentIndex % images.length;
 
-  // Touch swipe support
-  const touchStartX = useRef<number | null>(null);
-  const touchStartY = useRef<number | null>(null);
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-    touchStartY.current = e.touches[0].clientY;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null || touchStartY.current === null) return;
-    const dx = e.changedTouches[0].clientX - touchStartX.current;
-    const dy = e.changedTouches[0].clientY - touchStartY.current;
-    // Only horizontal swipes (ignore vertical scroll)
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      // RTL: swipe left = next, swipe right = prev
-      if (dx < 0) onIndexChange(venueId, (safeIndex + 1) % images.length);
-      else onIndexChange(venueId, (safeIndex - 1 + images.length) % images.length);
-    }
-    touchStartX.current = null;
-    touchStartY.current = null;
-  };
+  // +1 = advancing to next, -1 = going back to previous. Drives
+  // AnimatePresence's `custom` so enter/exit sides match the gesture.
+  const [direction, setDirection] = useState(1);
+  const draggedRef = useRef(false);
 
   const loadedImages = useMemo(() => {
     if (images.length === 0) return new Set<number>();
@@ -55,6 +63,7 @@ export function ImageCarousel({
   const goToPrev = useCallback(
     (e: React.MouseEvent) => {
       e.stopPropagation();
+      setDirection(-1);
       onIndexChange(venueId, (safeIndex - 1 + images.length) % images.length);
     },
     [images.length, onIndexChange, safeIndex, venueId],
@@ -63,12 +72,38 @@ export function ImageCarousel({
   const goToNext = useCallback(
     (e: React.MouseEvent) => {
       e.stopPropagation();
+      setDirection(1);
       onIndexChange(venueId, (safeIndex + 1) % images.length);
     },
     [images.length, onIndexChange, safeIndex, venueId],
   );
 
+  const handleDragStart = useCallback(() => {
+    draggedRef.current = false;
+  }, []);
+
+  const handleDrag = useCallback((_e: PointerEvent | MouseEvent | TouchEvent, info: PanInfo) => {
+    if (Math.abs(info.offset.x) > 5) draggedRef.current = true;
+  }, []);
+
+  const handleDragEnd = useCallback(
+    (_e: PointerEvent | MouseEvent | TouchEvent, info: PanInfo) => {
+      if (images.length <= 1) return;
+      const swipe = swipePower(info.offset.x, info.velocity.x);
+      // RTL: dragging left (negative offset/velocity) advances to next.
+      if (info.offset.x < -SWIPE_OFFSET_THRESHOLD || swipe < -SWIPE_VELOCITY_THRESHOLD) {
+        setDirection(1);
+        onIndexChange(venueId, (safeIndex + 1) % images.length);
+      } else if (info.offset.x > SWIPE_OFFSET_THRESHOLD || swipe > SWIPE_VELOCITY_THRESHOLD) {
+        setDirection(-1);
+        onIndexChange(venueId, (safeIndex - 1 + images.length) % images.length);
+      }
+    },
+    [images.length, onIndexChange, safeIndex, venueId],
+  );
+
   const handleImageClick = useCallback(() => {
+    if (draggedRef.current) return;
     onImageClick?.(images, safeIndex, venueId);
   }, [images, onImageClick, safeIndex, venueId]);
 
@@ -78,17 +113,24 @@ export function ImageCarousel({
     <div
       className="relative w-full aspect-[4/3] bg-slate-100 rounded-xl overflow-hidden mb-3 select-none"
       data-venue={venueId}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
     >
       {/* Slides */}
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence initial={false} custom={direction}>
         <motion.div
           key={safeIndex}
-          initial={{ opacity: 0, scale: 1.02 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.98 }}
-          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          custom={direction}
+          variants={slideVariants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ x: { type: "spring", stiffness: 300, damping: 30 }, opacity: { duration: 0.15 } }}
+          drag={images.length > 1 ? "x" : false}
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={1}
+          dragTransition={{ bounceStiffness: 300, bounceDamping: 24 }}
+          onDragStart={handleDragStart}
+          onDrag={handleDrag}
+          onDragEnd={handleDragEnd}
           className="absolute inset-0"
         >
           {loadedImages.has(safeIndex) ? (
