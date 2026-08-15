@@ -14,11 +14,13 @@ __MACOSX/
 # Editor files
 .vscode/
 .idea/
+.claude/
 *.sublime-project
 *.sublime-workspace
 *.swp
 *.swo
 *~
+*.mybackup
 
 # Node and package managers
 node_modules/
