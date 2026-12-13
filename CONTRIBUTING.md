@@ -35,7 +35,7 @@ Rules to keep in mind:
 
 - Each venue needs a unique `id` and a non-empty `name`.
 - Phone numbers go in `phones`, links in `links` with one of the types the schema allows.
-- Image paths are relative to the `public/` folder, for example `/images/17/photo.jpg`. Do not add the site base path.
+- Image paths are relative to the `public/` folder, for example `/images/venues/venue-17/01.jpg` (one folder per venue id, files numbered in display order). Do not add the site base path.
 - If you add or remove a venue, update the expected venue count in the tests and the count in `README.md`.
 
 ## Propose a data correction

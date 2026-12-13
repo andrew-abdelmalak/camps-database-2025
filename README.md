@@ -14,14 +14,14 @@ React + TypeScript app for browsing, comparing, and planning camp venues for the
 | Deployment | GitHub Pages |
 | Total Venues | 62 |
 | Canonical Data | `src/data/venues.json`, validated at import time by `src/data/schema.ts` (Zod) |
-| Images | `public/images/<number>/`, for example `public/images/17/` for `venue-17` |
+| Images | `public/images/venues/<venue-id>/NN.jpg`, for example `public/images/venues/venue-17/01.jpg` |
 
 ## Features
 
 - **Venue directory**: location-filter tabs, Arabic/Franco/English search, masonry venue cards.
 - **Locked venue data structure**: every card and detail page renders the same fixed field set (location, phones, links, accommodation type, facilities on the card; minimum booking size, full pricing, kitchen/bathroom detail, road access, and nearby services on the detail page). See `src/config/display.config.ts` for the shared formatters and `src/data/schema.ts` for the field definitions.
 - **Per-venue image carousel + lightbox**: spring-driven, swipeable (1:1 drag tracking with velocity-based commit), directional slide transitions, full keyboard/focus-trap support in the lightbox.
-- **Meal planner + shopping list** (`/meals`): per-person ration calculator (adult/child scaling) for breakfast, two lunch options, two dinner options (with a burger/hot-dog split), and snacks. Produces a consolidated, unit-converted shopping list with a copy-to-clipboard export. Recipe data lives in `src/data/meals.config.ts`; aggregation logic in `src/lib/meal-calculator.ts`.
+- **Meal planner + shopping list** (`/meals`): per-person ration calculator (adult/child scaling) for breakfast, two lunch options, two dinner options (with a burger/hot-dog split), and snacks. Produces a consolidated, unit-converted shopping list with a copy-to-clipboard export. Recipe data lives in `src/data/meal-plan.ts`; aggregation logic in `src/lib/meal-calculator.ts`.
 - **Accessibility**: `prefers-reduced-motion`, `prefers-reduced-transparency`, and `prefers-contrast` support; zero axe violations; skip-to-content link; focus trap in the image lightbox.
 - **Scroll and carousel position restoration** through `localStorage`.
 
@@ -72,7 +72,7 @@ camps-database-2025/
 ├── .github/                       # Workflows, issue forms, Dependabot config
 ├── public/
 │   ├── 404.html                   # GitHub Pages redirect to the single-page app
-│   └── images/                    # Venue photos copied as static assets
+│   └── images/venues/<venue-id>/  # Venue photos, numbered 01.jpg, 02.jpg in display order
 ├── src/
 │   ├── app/
 │   │   ├── router.tsx             # Route table
@@ -87,7 +87,7 @@ camps-database-2025/
 │   ├── data/
 │   │   ├── schema.ts              # Zod schema + validated `venues` export
 │   │   ├── venues.json            # Canonical venue records
-│   │   └── meals.config.ts        # Camp meal-plan recipe data
+│   │   └── meal-plan.ts           # Camp meal-plan recipe data
 │   ├── hooks/                     # useVenues, useColumnCount
 │   ├── lib/                       # cn/withBasePath, meal-calculator
 │   ├── styles/app.css             # Tailwind v4 entry + design tokens
@@ -104,7 +104,7 @@ camps-database-2025/
 Edit `src/data/venues.json`. Keep image paths relative to the public assets root, for example:
 
 ```json
-"/images/17/photo.jpg"
+"/images/venues/venue-17/01.jpg"
 ```
 
 The app automatically prefixes asset paths with the configured Vite base path during deployment. Any new venue must satisfy `VenueSchema` in `src/data/schema.ts`. The app throws on start if it does not, and `npm test -- --run` checks the data too.
@@ -121,7 +121,7 @@ GitHub Actions builds the Vite app and publishes `dist/` to GitHub Pages on push
 - Only 10 of the 62 venues have photos.
 - The app is not a service-worker or installable offline app. It needs a network connection on first load, and it loads fonts from Google Fonts.
 - `public/_headers` sets a Content-Security-Policy and other headers, but GitHub Pages ignores that file. It only takes effect on hosts that support it, such as Netlify or Cloudflare Pages.
-- The meal planner uses fixed recipes from `src/data/meals.config.ts`, and the weekend list in `src/config/camp-weekends.config.ts` holds 2026 dates.
+- The meal planner uses fixed recipes from `src/data/meal-plan.ts`, and the weekend list in `src/config/camp-weekends.config.ts` holds 2026 dates.
 
 ## License
 
