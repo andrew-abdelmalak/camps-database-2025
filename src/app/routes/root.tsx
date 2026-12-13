@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
 import { AnimatePresence, MotionConfig } from "motion/react";
-import { Footer, TopNav } from "@/components/Layout";
+import { Footer, TopNav } from "@/components/layout";
 
 /**
  * Root layout — wraps every page with the animated gradient background.

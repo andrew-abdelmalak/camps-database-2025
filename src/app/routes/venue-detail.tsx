@@ -8,7 +8,7 @@ import {
 import { cn, withBasePath } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ImageModal } from "@/components/Media/ImageModal";
+import { ImageModal } from "@/components/media/ImageModal";
 import { getLocationGradient } from "@/config/locations.config";
 import {
   LINK_DISPLAY,

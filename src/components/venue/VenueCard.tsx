@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Venue } from "@/data/schema";
-import { ImageCarousel } from "@/components/Media/ImageCarousel";
+import { ImageCarousel } from "@/components/media/ImageCarousel";
 import { getLocationGradient } from "@/config/locations.config";
 import {
   LINK_DISPLAY,

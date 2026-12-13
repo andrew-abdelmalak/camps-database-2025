@@ -9,7 +9,7 @@ import {
   UNIT_LABELS,
   type Ingredient,
   type MealUnit,
-} from "@/data/meals.config";
+} from "@/data/meal-plan";
 
 export interface MealPlanInput {
   adults: number;

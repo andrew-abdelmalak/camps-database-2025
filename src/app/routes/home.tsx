@@ -1,9 +1,9 @@
 import { useState, useCallback, useEffect } from "react";
 import { motion } from "motion/react";
-import { Header } from "@/components/Layout";
-import { FilterTabs } from "@/components/Search/FilterTabs";
-import { VenueGrid } from "@/components/Venue/VenueGrid";
-import { ImageModal } from "@/components/Media/ImageModal";
+import { Header } from "@/components/layout";
+import { FilterTabs } from "@/components/search/FilterTabs";
+import { VenueGrid } from "@/components/venue/VenueGrid";
+import { ImageModal } from "@/components/media/ImageModal";
 import { useVenues } from "@/hooks/useVenues";
 import { STORAGE_KEYS } from "@/config/storage-keys.config";
 import type { CarouselState } from "@/types";
