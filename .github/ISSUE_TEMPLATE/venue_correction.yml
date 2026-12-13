@@ -1,0 +1,31 @@
+name: Venue correction
+description: A venue's information is wrong, missing, or out of date.
+labels: ["data"]
+body:
+  - type: input
+    id: venue
+    attributes:
+      label: Venue name or ID
+      description: The name on the card, or the ID from the page address (for example venue-17).
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Field that is wrong
+      placeholder: Phone number, price, location, facilities, photos
+    validations:
+      required: true
+  - type: textarea
+    id: correct-value
+    attributes:
+      label: Correct value
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: How you know, and when
+      description: For example a phone call, the venue's page, or a visit, with the date.
+    validations:
+      required: true
