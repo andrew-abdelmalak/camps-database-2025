@@ -112,7 +112,7 @@ export function VenueDetailPage() {
           asChild
           variant="ghost"
           size="sm"
-          className="gap-1.5 text-white/85 hover:text-white hover:bg-white/10 active:bg-white/15 -mr-2"
+          className="gap-1.5 text-white hover:bg-white/10 active:bg-white/15 -mr-2"
         >
           <Link to="/">
             <ArrowRight className="size-4" aria-hidden />
@@ -169,13 +169,12 @@ export function VenueDetailPage() {
             {venue.images.length > 1 && (
               <div
                 className="flex gap-2 mt-2 overflow-x-auto pb-2 scrollbar-none"
-                role="list"
+                role="group"
                 aria-label="صور إضافية"
               >
                 {venue.images.slice(1).map((img, idx) => (
                   <button
                     key={idx}
-                    role="listitem"
                     onClick={() => openModal(idx + 1)}
                     className={cn(
                       "shrink-0 w-20 h-16 rounded-lg overflow-hidden cursor-zoom-in",

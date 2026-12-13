@@ -197,7 +197,6 @@ export function ImageCarousel({
           {/* Counter */}
           <div
             className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/55 text-white px-3 py-1 rounded-full text-xs font-semibold pointer-events-none"
-            aria-label={`صورة ${safeIndex + 1} من ${images.length}`}
           >
             {safeIndex + 1}/{images.length}
           </div>

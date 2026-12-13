@@ -123,7 +123,7 @@ html {
 body {
   font-family: var(--font-body);
   /* Softer gradient — less harsh than sky→violet, warmer and more readable */
-  background: linear-gradient(160deg, #0ea5e9 0%, #0369a1 40%, #1e3a5f 100%);
+  background: linear-gradient(160deg, #0369a1 0%, #075985 40%, #1e3a5f 100%);
   min-height: 100dvh;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
