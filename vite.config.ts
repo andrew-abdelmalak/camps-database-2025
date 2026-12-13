@@ -2,10 +2,15 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
+import { execSync } from 'node:child_process'
+
+// Date of the last commit, so the footer shows when the site really changed.
+const buildDate = execSync('git log -1 --format=%cs').toString().trim()
 
 // https://vite.dev/config/
 export default defineConfig({
   base: '/camps-database-2025/',
+  define: { __BUILD_DATE__: JSON.stringify(buildDate) },
   plugins: [
     tailwindcss(),
     react(),

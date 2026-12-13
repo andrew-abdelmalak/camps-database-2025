@@ -120,7 +120,7 @@ GitHub Actions builds the Vite app and publishes `dist/` to GitHub Pages on push
 - The interface and the venue data are in Arabic (right-to-left). Search also accepts English and Franco spellings of the location names.
 - Only 10 of the 62 venues have photos.
 - The app is not a service-worker or installable offline app. It needs a network connection on first load, and it loads fonts from Google Fonts.
-- `public/_headers` sets a Content-Security-Policy and other headers, but GitHub Pages ignores that file. It only takes effect on hosts that support it, such as Netlify or Cloudflare Pages.
+- GitHub Pages cannot set HTTP headers, so the Content-Security-Policy is set with a `<meta http-equiv>` tag in `index.html`. `frame-ancestors` and `X-Frame-Options` cannot be set that way and are not applied.
 - The meal planner uses fixed recipes from `src/data/meal-plan.ts`, and the weekend list in `src/config/camp-weekends.config.ts` holds 2026 dates.
 
 ## License
