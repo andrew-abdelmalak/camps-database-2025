@@ -50,7 +50,7 @@ export function TopNav() {
   );
 }
 
-const LAST_UPDATED_LABEL = new Date().toLocaleDateString("ar-EG", {
+const LAST_UPDATED_LABEL = new Date(__BUILD_DATE__).toLocaleDateString("ar-EG", {
   year: "numeric",
   month: "long",
   day: "numeric",
