@@ -63,7 +63,7 @@ The app is configured for the GitHub Pages project path `/camps-database-2025/`,
 | `npm run build` | Type-checks and builds the site into `dist/`. |
 | `npm run preview` | Serves the built site locally. |
 
-The CI workflow (`.github/workflows/ci.yml`) runs lint, type-check, tests, and build on every pull request and every push to `main`. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose a change or a data correction.
+The CI workflow (`.github/workflows/ci.yml`) runs lint, type-check, tests, and build on every pull request and every push to `main`. See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for how to propose a change or a data correction.
 
 ## Project Structure
 
@@ -78,10 +78,10 @@ camps-database-2025/
 │   │   ├── router.tsx             # Route table
 │   │   └── routes/                # RootLayout, HomePage, VenueDetailPage, MealsPage
 │   ├── components/
-│   │   ├── Layout/                # Header, Footer, TopNav
-│   │   ├── Media/                 # ImageCarousel, ImageModal
-│   │   ├── Search/                # FilterTabs
-│   │   ├── Venue/                 # VenueCard, VenueGrid
+│   │   ├── layout/                # Header, Footer, TopNav
+│   │   ├── media/                 # ImageCarousel, ImageModal
+│   │   ├── search/                # FilterTabs
+│   │   ├── venue/                 # VenueCard, VenueGrid
 │   │   └── ui/                    # Small shared primitives (Button, Badge)
 │   ├── config/                    # Display labels, locations, site, layout, storage keys
 │   ├── data/

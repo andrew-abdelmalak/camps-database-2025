@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import type { Venue } from "@/data/schema";
-import { VenueCard } from "@/components/Venue/VenueCard";
+import { VenueCard } from "@/components/venue/VenueCard";
 import { useColumnCount } from "@/hooks/useColumnCount";
 
 interface VenueGridProps {
