@@ -15,7 +15,7 @@ const NAV_ITEMS = [
 export function TopNav() {
   return (
     <nav
-      className="flex gap-1.5 bg-white/15 backdrop-blur-md rounded-2xl p-1.5 mb-4 max-w-md mx-auto"
+      className="flex gap-1.5 bg-sky-900/50 backdrop-blur-md rounded-2xl p-1.5 mb-4 max-w-md mx-auto"
       aria-label="التنقل الرئيسي"
     >
       {NAV_ITEMS.map((item) => (
@@ -27,7 +27,7 @@ export function TopNav() {
             cn(
               "relative flex-1 text-center px-3 py-2 rounded-xl text-sm font-semibold transition-colors",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70",
-              isActive ? "text-sky-700" : "text-white/85 hover:text-white",
+              isActive ? "text-sky-700" : "text-white hover:bg-white/10",
             )
           }
         >

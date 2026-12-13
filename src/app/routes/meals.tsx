@@ -70,6 +70,7 @@ function NumberField({
         <input
           type="number"
           inputMode="numeric"
+          aria-label={label}
           min={0}
           max={max}
           value={value}
@@ -164,7 +165,7 @@ export function MealsPage() {
         <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight [text-shadow:0_1px_3px_rgba(0,0,0,0.15)]">
           🍽️ حاسبة وجبات المعسكر
         </h1>
-        <p className="text-white/75 text-sm mt-1">
+        <p className="text-white text-sm mt-1">
           حدد عدد الأفراد وعدد الأيام لكل وجبة، وهتلاقي قائمة التسوق جاهزة تحت
         </p>
       </div>
@@ -176,10 +177,11 @@ export function MealsPage() {
 
         {campWeekends.length > 0 && (
           <div className="pt-3 mt-1 border-t border-slate-100">
-            <label className="text-xs text-slate-500 block mb-1.5">
+            <label htmlFor="weekend-select" className="text-xs text-slate-500 block mb-1.5">
               تعبئة تلقائية بعدد أيام أحد ويكندات المعسكر (تقدر تعدّل بعدها)
             </label>
             <select
+              id="weekend-select"
               className="w-full text-sm border border-slate-200 rounded-lg px-2.5 py-2 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 bg-white"
               defaultValue=""
               onChange={(e) => {
