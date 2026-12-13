@@ -100,7 +100,7 @@
     "amenities": {},
     "notes": "تم الاتصال 8/1/2026. مفيش أرض تخييم.",
     "notesType": "",
-    "details": null,
+    "details": "غرف عادية تكفي 100 فرد + 50 فندقي. لا يوجد أرض مخيم، فيه ملعب كبير وبرجولات (ديسمبر 2026)",
     "images": [],
     "availability": {},
     "locationDetails": null,
@@ -138,7 +138,7 @@
     "pricing": null,
     "capacity": null,
     "amenities": {},
-    "notes": "ماري لاند الشروق مش بيرد. تم الاتصال 1/1/2026.",
+    "notes": "ماري لاند الشروق مش بيرد. تم الاتصال 1/1/2026. | لا يقفل البيت على مجموعة إلا لو العدد 360 فرد (سبتمبر 2026)",
     "notesType": "",
     "details": null,
     "images": [],
@@ -159,7 +159,12 @@
     "sortOrder": 4,
     "isFavorite": false,
     "statusCode": null,
-    "phones": [],
+    "phones": [
+      {
+        "number": "01207160245",
+        "name": "مريم"
+      }
+    ],
     "links": [],
     "lastContact": null,
     "pricing": {
@@ -184,7 +189,7 @@
     },
     "notes": "الأرض لا تصلح للتخييم. الأولوية للمبيت.",
     "notesType": "warning",
-    "details": "غرف: 6 أفراد=375ج | 4=400ج | 3=450ج | 2=475ج (شامل الأكل + 2 ساعة ملعب). وجبات: 325ج فطاري / 205ج صيامي. الأسعار ممكن تزيد ومفيش ربط سعر.",
+    "details": "غرف: 6 أفراد=375ج | 4=400ج | 3=450ج | 2=475ج (شامل الأكل + 2 ساعة ملعب). وجبات: 325ج فطاري / 205ج صيامي. الأسعار ممكن تزيد ومفيش ربط سعر. | يكفي لحد 450 فرد (ديسمبر 2026)",
     "images": [
       "/images/venues/venue-4/01.jpg",
       "/images/venues/venue-4/02.jpg",
@@ -226,7 +231,7 @@
     "phones": [
       {
         "number": "01060579716",
-        "name": null
+        "name": "ماركو"
       },
       {
         "number": "01100187147",
@@ -247,7 +252,7 @@
     },
     "notes": null,
     "notesType": "",
-    "details": null,
+    "details": "فيها أرض مخيم (معاينة سبتمبر 2026)",
     "images": [],
     "availability": {},
     "locationDetails": null,
@@ -342,7 +347,7 @@
     "amenities": {},
     "notes": "جاري التواصل (لسه هكلمهم).",
     "notesType": "",
-    "details": null,
+    "details": "يكفي لحد 270 فرد. لا يوجد أرض مخيم، ملاعب فقط (ديسمبر 2026)",
     "images": [],
     "availability": {},
     "locationDetails": null,
@@ -591,7 +596,7 @@
     "phones": [
       {
         "number": "01228806633",
-        "name": null
+        "name": "أشرف"
       }
     ],
     "links": [
@@ -635,7 +640,7 @@
     },
     "notes": "بيت الملكة نو تخييم. تم الاتصال 1/1/2026.",
     "notesType": "",
-    "details": "350ج للمجموعات أكثر من 40 فرد (Full Board + 3 ساعات بيسين). 400ج للأفراد/العائلات (Full Board + بيسين طول اليوم). الأطفال 250ج. إيميل: kerokero574@gmail.com",
+    "details": "350ج للمجموعات أكثر من 40 فرد (Full Board + 3 ساعات بيسين). 400ج للأفراد/العائلات (Full Board + بيسين طول اليوم). الأطفال 250ج. إيميل: kerokero574@gmail.com | يكفي لحد 160 فرد (ديسمبر 2026)",
     "images": [],
     "availability": {},
     "locationDetails": null,
@@ -751,7 +756,7 @@
     "amenities": {},
     "notes": "مفيش ارض تخييم.",
     "notesType": "warning",
-    "details": null,
+    "details": "يكفي لحد 140 فرد. لا يوجد أرض مخيم لكن فيه ملعب نجيلة ومساحات خضراء (ديسمبر 2026)",
     "images": [],
     "availability": {},
     "locationDetails": null,
@@ -987,6 +992,10 @@
       {
         "number": "01273006637",
         "name": "باسم ماهر"
+      },
+      {
+        "number": "01228781999",
+        "name": "الشماس ياسا"
       }
     ],
     "links": [
@@ -1840,24 +1849,69 @@
       "outcome": "answered",
       "notes": null
     },
-    "pricing": null,
-    "capacity": null,
+    "pricing": {
+      "rooms": {
+        "amount": 295,
+        "period": "night",
+        "includes": []
+      }
+    },
+    "capacity": {
+      "camping": null,
+      "beds": 506
+    },
     "amenities": {
       "campground": 1,
-      "rooms": 1,
+      "rooms": 71,
       "kitchen": 1,
-      "bathrooms": 1
+      "bathrooms": 1,
+      "church": 2,
+      "halls": 4,
+      "pergolas": 4,
+      "fields": 2,
+      "canteen": 1
     },
-    "notes": "شهر 7 بيكون زحمة. تم الاتصال 4/1/2026.",
-    "notesType": "",
-    "details": null,
-    "images": [],
+    "notes": "شهر 7 بيكون زحمة. تم الاتصال 4/1/2026. بيت مؤتمرات مارمرقس بالعجمي (أبو تلات): تمت المعاينة في 2026/6/1.",
+    "notesType": "success",
+    "details": "البيت يسع 600 فرد. لحجز البيت كله: أقل عدد 450 فرد، مقدم 10000ج لا يرد عند الإلغاء، وخطاب من الأب الكاهن المسؤول. سعر الليلة 295ج للفرد (أسعار 2026). مبنى الأنبا أنطونيوس: غرف 1 إلى 14 (1-7 الدور الأول و8-14 الثاني)، كل غرفة 3 سراير دورين (6 أفراد) وبها تراسان كبيران. مبنى السيدة العذراء: 57 غرفة و422 سرير (الأدوار 2 و3 و4). قاعات 1 إلى 4 تسع 60-65 فرد. كنيسة كبيرة 400-450 فرد وكنيسة صغيرة 150 فرد. مطعمان (175 و75 فرد) والأكل على وردتين. سطح على البحر للكبار فقط حوالي 80 فرد. ملعبان بمدرجات، مسرح، 4 برجولات، 8 قعدات، ممر عند الريسيبشن للألعاب، وكانتين.",
+    "images": [
+      "/images/venues/venue-33/01.jpg",
+      "/images/venues/venue-33/02.jpg",
+      "/images/venues/venue-33/03.jpg",
+      "/images/venues/venue-33/04.jpg",
+      "/images/venues/venue-33/05.jpg",
+      "/images/venues/venue-33/06.jpg",
+      "/images/venues/venue-33/07.jpg",
+      "/images/venues/venue-33/08.jpg",
+      "/images/venues/venue-33/09.jpg",
+      "/images/venues/venue-33/10.jpg",
+      "/images/venues/venue-33/11.jpg",
+      "/images/venues/venue-33/12.jpg",
+      "/images/venues/venue-33/13.jpg",
+      "/images/venues/venue-33/14.jpg",
+      "/images/venues/venue-33/15.jpg",
+      "/images/venues/venue-33/16.jpg",
+      "/images/venues/venue-33/17.jpg",
+      "/images/venues/venue-33/18.jpg",
+      "/images/venues/venue-33/19.jpg",
+      "/images/venues/venue-33/20.jpg",
+      "/images/venues/venue-33/21.jpg",
+      "/images/venues/venue-33/22.jpg",
+      "/images/venues/venue-33/23.jpg",
+      "/images/venues/venue-33/24.jpg",
+      "/images/venues/venue-33/25.jpg",
+      "/images/venues/venue-33/26.jpg",
+      "/images/venues/venue-33/27.jpg",
+      "/images/venues/venue-33/28.jpg",
+      "/images/venues/venue-33/29.jpg",
+      "/images/venues/venue-33/30.jpg"
+    ],
     "availability": {},
     "locationDetails": null,
     "fieldsSize": null,
-    "minBookingSize": null,
+    "minBookingSize": 450,
     "kitchenEquipment": null,
-    "bathroomCondition": null,
+    "bathroomCondition": "مبنى الأنبا أنطونيوس: كل غرفة بحمام ومروحة. مبنى السيدة العذراء: غرف 203 إلى 206 بالدور الثاني حمامات خارجية والباقي حمام داخل الغرفة",
     "hasHotWater": null,
     "roadAccess": null,
     "nearbyServices": null
@@ -2169,7 +2223,12 @@
     "sortOrder": 41,
     "isFavorite": false,
     "statusCode": null,
-    "phones": [],
+    "phones": [
+      {
+        "number": "01096505087",
+        "name": null
+      }
+    ],
     "links": [
       {
         "url": "https://maps.app.goo.gl/6GwNKxtinQLSWfKB8",
@@ -2194,7 +2253,7 @@
     },
     "notes": null,
     "notesType": "",
-    "details": null,
+    "details": "أرض مخيم تسع 10 خيم تقريبا (حوالي 100 فرد)، وغرف تسع 50 فرد، ويمكن استخدام المطبخ (ديسمبر 2026)",
     "images": [
       "/images/venues/venue-41/01.jpg",
       "/images/venues/venue-41/02.jpg",
@@ -2246,6 +2305,10 @@
       {
         "number": "01282371985",
         "name": null
+      },
+      {
+        "number": "01285886250",
+        "name": "بيت الأمير للمعسكرات"
       }
     ],
     "links": [
@@ -2734,10 +2797,12 @@
     "lastContact": null,
     "pricing": null,
     "capacity": null,
-    "amenities": {},
+    "amenities": {
+      "campground": 1
+    },
     "notes": "صاحبة البيت: نادرة. عايزين نشوف البيت ده.",
     "notesType": "",
-    "details": null,
+    "details": "يكفي من 100 إلى 150 فرد. فيه أرض مخيم (ديسمبر 2026)",
     "images": [],
     "availability": {},
     "locationDetails": null,
