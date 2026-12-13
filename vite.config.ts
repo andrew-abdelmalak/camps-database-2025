@@ -18,11 +18,17 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
-          'router':       ['react-router'],
-          'motion':       ['motion'],
-          'zod':          ['zod'],
+        // Function form: vite 8 (rolldown) dropped the object form.
+        manualChunks(id: string) {
+          const chunks: Record<string, string[]> = {
+            'react-vendor': ['react', 'react-dom'],
+            router: ['react-router'],
+            motion: ['motion'],
+            zod: ['zod'],
+          }
+          const m = id.match(/node_modules\/((?:@[^/]+\/)?[^/]+)\//)
+          if (!m) return undefined
+          return Object.keys(chunks).find((k) => chunks[k].includes(m[1]))
         },
       },
     },
