@@ -1,8 +1,8 @@
 {
   "name": "camps-database-2025",
   "private": true,
-  "version": "1.0.0",
-  "description": "Offline-first React and TypeScript app for browsing and comparing camp venues, published on GitHub Pages.",
+  "version": "1.1.0",
+  "description": "React and TypeScript app for browsing and comparing camp venues, published on GitHub Pages.",
   "type": "module",
   "homepage": "https://andrew-abdelmalak.github.io/camps-database-2025/",
   "repository": {
@@ -45,7 +45,7 @@
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
-    "@vitest/coverage-v8": "^4.1.7",
+    "@vitest/coverage-v8": "^4.1.12",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "eslint": "^9.39.1",
@@ -59,6 +59,6 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
     "vite": "^7.2.4",
-    "vitest": "^4.1.7"
+    "vitest": "^4.1.12"
   }
 }
