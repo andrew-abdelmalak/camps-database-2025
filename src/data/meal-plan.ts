@@ -74,8 +74,7 @@ const perGroup = (
 
 export const SOURCE_NOTE = "من مستند وجبات المعسكر";
 
-export const SALSA_NOTE =
-  "القيمة في المستند 0.1125 جرام للكبير و0.075 للصغير، وغالبًا خطأ في الوحدة. بنستخدمها زي ما هي من غير تعديل، راجعها قبل الشراء.";
+export const SALSA_NOTE = "الرقم كما في المستند، وغالبًا خطأ في الوحدة. راجعه قبل الشراء.";
 
 // Listed in the order they are eaten during the day.
 export const MEAL_ITEMS: MealItem[] = [

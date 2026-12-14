@@ -93,10 +93,13 @@ export function calculateShoppingList(input: MealPlanInput): ShoppingList {
 
 // ── Presentation ─────────────────────────────────────────────────────────
 
+// Source precision: drop float noise only, never round the value.
+const exact = (n: number) => parseFloat(n.toPrecision(12));
+
 function amount(unit: MealUnit, qty: number): string {
-  if (unit === "g") return `${round(qty, 3)} جرام`;
-  if (unit === "ml") return `${round(qty, 3)} مل`;
-  return `${round(qty, 3)} ${UNIT_LABELS[unit].plural}`;
+  if (unit === "g") return `${exact(qty)} جرام`;
+  if (unit === "ml") return `${exact(qty)} مل`;
+  return `${exact(qty)} ${UNIT_LABELS[unit].plural}`;
 }
 
 // Plain-words rule for one ingredient, shown in the per-item disclosure.
@@ -117,7 +120,7 @@ export function formatQuantity(unit: MealUnit, qty: number): string {
   if (unit === "g") {
     return qty >= 1000
       ? `${round(qty / 1000, 2)} كجم`
-      : `${round(qty, qty < 10 ? 2 : 0)} جرام`;
+      : `${round(qty, qty < 10 ? 4 : 0)} جرام`;
   }
   if (unit === "ml") {
     return qty >= 1000

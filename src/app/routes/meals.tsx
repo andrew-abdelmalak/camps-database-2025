@@ -47,7 +47,6 @@ function NumberField({
   value,
   onChange,
   max,
-  suffix = "يوم",
   tag,
   bare,
 }: {
@@ -57,14 +56,13 @@ function NumberField({
   value: number;
   onChange: (next: number) => void;
   max?: number;
-  suffix?: string;
 }) {
   const clamp = (n: number) => Math.max(0, max !== undefined ? Math.min(n, max) : n);
   return (
     <div className={cn("flex items-center justify-between gap-3", !bare && "py-2.5 border-b border-slate-100 last:border-b-0")}>
-      <span className="text-sm text-slate-700">
+      <span className="text-base text-slate-800">
         {label}
-        {tag && <span className="ms-2 rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-600">{tag}</span>}
+        {tag && <span className="ms-2 rounded-md bg-slate-100 px-1.5 py-0.5 text-xs text-slate-700">{tag}</span>}
       </span>
       <div className="flex items-center gap-1.5 shrink-0">
         <Button
@@ -98,7 +96,6 @@ function NumberField({
         >
           <Plus className="size-3.5" />
         </Button>
-        <span className="text-xs text-slate-400 w-8">{suffix}</span>
       </div>
     </div>
   );
@@ -107,7 +104,7 @@ function NumberField({
 function Card({ title, icon, children }: { title: string; icon: string; children: React.ReactNode }) {
   return (
     <div className="bg-white rounded-2xl shadow-[var(--shadow-card)] border border-slate-200/60 px-4 py-3.5 mb-3">
-      <h2 className="text-sm font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+      <h2 className="text-base font-bold text-slate-800 mb-1 flex items-center gap-1.5">
         <span aria-hidden>{icon}</span>
         {title}
       </h2>
@@ -125,17 +122,17 @@ function ItemRow({ item, times, onChange }: { item: MealItem; times: number; onC
         tag={MEAL_TYPE_LABELS[item.type]}
         value={times}
         onChange={onChange}
-        suffix="مرة"
+       
         bare
       />
       <details className="group mt-1">
-        <summary className="flex w-fit cursor-pointer list-none items-center gap-1 rounded-md py-1 text-xs font-medium text-sky-700 outline-none marker:hidden [&::-webkit-details-marker]:hidden focus-visible:ring-2 focus-visible:ring-sky-400/40">
+        <summary aria-label={`مكونات ${item.name}`} className="flex w-fit cursor-pointer list-none items-center gap-1 rounded-md py-1 text-sm font-medium text-sky-700 outline-none marker:hidden [&::-webkit-details-marker]:hidden focus-visible:ring-2 focus-visible:ring-sky-400/40">
           <ChevronDown className="size-3.5 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
-          تفاصيل ومكونات {item.name}
+          المكونات
           {hasNote && <TriangleAlert className="size-3.5 text-amber-600" aria-label="فيه قيمة مشكوك فيها" />}
         </summary>
-        <div className="mt-1.5 rounded-xl bg-slate-50 px-3 py-2.5 text-xs text-slate-600">
-          <p className="mb-2 text-slate-700">{item.description}</p>
+        <div className="mt-1.5 rounded-xl bg-slate-50 px-3 py-2.5 text-sm text-slate-700">
+          <p className="mb-2 text-slate-800">{item.description}</p>
           <ul className="divide-y divide-slate-200/70">
             {item.ingredients.map((ing) => (
               <li key={ing.name} className="py-1.5">
@@ -145,7 +142,7 @@ function ItemRow({ item, times, onChange }: { item: MealItem; times: number; onC
                 </div>
                 {ing.kind === "per_person" && ing.note && (
                   <p className="mt-1 flex gap-1 text-amber-800">
-                    <TriangleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                    <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
                     {ing.note}
                   </p>
                 )}
@@ -158,7 +155,6 @@ function ItemRow({ item, times, onChange }: { item: MealItem; times: number; onC
               {item.extras.join("، ")}
             </p>
           )}
-          <p className="mt-2 text-slate-500">المصدر: {SOURCE_NOTE}. الكميات لكل مرة بتتقدم لكل الأفراد.</p>
         </div>
       </details>
     </li>
@@ -204,31 +200,30 @@ export function MealsPage() {
         <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight [text-shadow:0_1px_3px_rgba(0,0,0,0.15)]">
           🍽️ حاسبة وجبات المعسكر
         </h1>
-        <p className="text-white text-sm mt-1">
-          حدد عدد الأفراد، اختار الأكلات وكام مرة هتقدمها، وهتلاقي قائمة التسوق جاهزة تحت
-        </p>
       </div>
 
       <Card title="١. عدد الأفراد" icon="👥">
-        <NumberField label="كبار" value={plan.adults} onChange={setPeople("adults")} suffix="فرد" />
-        <NumberField label="صغار" value={plan.kids} onChange={setPeople("kids")} suffix="فرد" />
+        <NumberField label="كبار" value={plan.adults} onChange={setPeople("adults")} />
+        <NumberField label="صغار" value={plan.kids} onChange={setPeople("kids")} />
       </Card>
 
-      <Card title="٢. الأكلات (كام مرة هتتقدم لكل الأفراد)" icon="🍴">
+      <Card title="٢. الأكلات" icon="🍴">
+        <p className="text-sm text-slate-600 text-end">كام مرة تتقدم لكل الأفراد</p>
         <ul>
           {MEAL_ITEMS.map((item) => (
             <ItemRow key={item.id} item={item} times={plan.servings[item.id] ?? 0} onChange={setServings(item.id)} />
           ))}
         </ul>
+        <p className="mt-2 text-sm text-slate-600">المصدر: {SOURCE_NOTE}. الكميات لكل مرة بتتقدم لكل الأفراد.</p>
       </Card>
 
       <div className="bg-white rounded-2xl shadow-[var(--shadow-card)] border border-slate-200/60 px-4 py-3.5 mt-4">
         <div className="flex items-center justify-between gap-2 mb-3">
-          <h2 className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+          <h2 className="text-base font-bold text-slate-800 flex items-center gap-1.5">
             <ShoppingCart className="size-4" aria-hidden />
             ٣. الملخص وقائمة التسوق
             {totalPeople > 0 && (
-              <span className="text-xs font-normal text-slate-500">({totalPeople} فرد)</span>
+              <span className="text-sm font-normal text-slate-600">({totalPeople} فرد)</span>
             )}
           </h2>
           <Button
@@ -237,7 +232,7 @@ export function MealsPage() {
             size="sm"
             onClick={handleCopy}
             disabled={shoppingList.items.length === 0}
-            className="gap-1.5"
+            className="gap-1.5 text-sm"
           >
             {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
             {copied ? "اتنسخت" : "نسخ القائمة"}
@@ -245,49 +240,48 @@ export function MealsPage() {
         </div>
 
         {totalPeople === 0 ? (
-          <p className="text-sm text-slate-500 text-center py-6">دخّل عدد الأفراد عشان تشوف القائمة</p>
+          <p className="text-sm text-slate-600 text-center py-6">دخّل عدد الأفراد عشان تشوف القائمة</p>
         ) : shoppingList.items.length === 0 ? (
-          <p className="text-sm text-slate-500 text-center py-6">اختار أكلة واحدة على الأقل عشان تظهر القائمة</p>
+          <p className="text-sm text-slate-600 text-center py-6">اختار أكلة واحدة على الأقل عشان تظهر القائمة</p>
         ) : (
           <>
-            <h3 className="text-xs font-semibold text-slate-500 mb-1">الأكلات المختارة</h3>
+            <h3 className="text-sm font-semibold text-slate-600 mb-1">الأكلات المختارة</h3>
             <ul className="divide-y divide-slate-100 mb-4">
               {shoppingList.chosen.map((c) => (
-                <li key={c.id} className="flex items-center justify-between py-2 text-sm">
+                <li key={c.id} className="flex items-center justify-between py-2 text-base">
                   <span className="text-slate-700">{c.name}</span>
                   <span className="font-semibold text-slate-800">{c.times} {c.times === 1 ? "مرة" : "مرات"}</span>
                 </li>
               ))}
             </ul>
 
-            <h3 className="text-xs font-semibold text-slate-500 mb-1">قائمة التسوق</h3>
+            <h3 className="text-sm font-semibold text-slate-600 mb-1">قائمة التسوق</h3>
             <ul className="divide-y divide-slate-100">
               {shoppingList.items.map((item) => (
-                <li key={`${item.name}-${item.unit}`} className="py-2 text-sm">
+                <li key={`${item.name}-${item.unit}`} className="py-2 text-base">
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-700">{item.name}</span>
+                    <span className="text-slate-700">
+                      {item.name}
+                      {item.note && (
+                        <TriangleAlert className="ms-1.5 inline size-4 text-amber-700" role="img" aria-label="قيمة مشكوك فيها، راجع تفاصيل الأكلة" />
+                      )}
+                    </span>
                     <span className="font-semibold text-sky-700">{item.display}</span>
                   </div>
-                  {item.note && (
-                    <p className="mt-1 flex gap-1 text-xs text-amber-800">
-                      <TriangleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                      {item.note}
-                    </p>
-                  )}
                 </li>
               ))}
             </ul>
 
             {shoppingList.extras.length > 0 && (
               <div className="mt-3 pt-3 border-t border-slate-100">
-                <p className="text-xs font-semibold text-slate-500 mb-2">
+                <p className="text-sm font-semibold text-slate-600 mb-2">
                   محتاجين كمان (بدون كمية محددة في الوصفة الأصلية):
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {shoppingList.extras.map((extra) => (
                     <span
                       key={extra}
-                      className={cn("inline-flex items-center px-2.5 py-1 bg-slate-100 rounded-lg text-xs text-slate-600")}
+                      className={cn("inline-flex items-center px-2.5 py-1 bg-slate-100 rounded-lg text-sm text-slate-700")}
                     >
                       {extra}
                     </span>
