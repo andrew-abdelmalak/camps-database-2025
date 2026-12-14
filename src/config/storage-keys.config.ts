@@ -4,5 +4,7 @@
 export const STORAGE_KEYS = {
   scrollPosition: "campsdb_scroll_pos",
   carouselStates: "campsdb_carousel_states",
-  mealPlan: "campsdb_meal_plan",
+  // v2: servings per item replaced the per-meal day counts; old saved plans are ignored.
+  mealPlan: "campsdb_meal_plan_v2",
+  mealPlanV1: "campsdb_meal_plan",
 } as const;
