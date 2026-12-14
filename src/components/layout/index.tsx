@@ -136,12 +136,12 @@ export function Header({ venueCount, searchQuery, onSearchChange, children }: He
 export function Footer() {
   return (
     <footer className="py-8 text-center" role="contentinfo">
-      <p className="text-white/85 text-sm font-medium">
+      <p className="text-white text-base font-medium">
         {siteConfig.committeeName} ⛺
       </p>
-      <p className="text-white/65 text-xs mt-1">{siteConfig.sortingDescription}</p>
-      <div className="flex items-center justify-center gap-1.5 mt-2 text-white/55 text-xs">
-        <RefreshCw size={12} aria-hidden />
+      <p className="text-white/90 text-sm mt-1">{siteConfig.sortingDescription}</p>
+      <div className="flex items-center justify-center gap-1.5 mt-2 text-white/90 text-sm">
+        <RefreshCw size={14} aria-hidden />
         <span>آخر تحديث: {LAST_UPDATED_LABEL}</span>
       </div>
     </footer>
