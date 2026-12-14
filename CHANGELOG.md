@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.0] - 2026-12-13
+## [1.1.0] - 2026-12-14
 
 ### Added
 
@@ -17,6 +17,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Continuous integration for pull requests and pushes to `main`: lint, type-check, tests, and build.
 - Dependabot configuration for npm and GitHub Actions, monthly, with a 14-day cooldown.
 - `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, issue forms, a pull request template, and `CODEOWNERS`.
+- The Agamy house (venue 33) with 30 photos, contact names on more venues, and the church and scout logos in the page header.
+- A GitHub social preview image.
 
 ### Changed
 
@@ -25,6 +27,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The GitHub Pages workflow now grants `pages: write` and `id-token: write` only to the deploy job, and every action is pinned to a commit SHA.
 - Raised text contrast on the blue background: darker page gradient, darker top navigation bar, and full-opacity page subtitle and back link.
 - Removed unused dependencies and refreshed the README.
+- Venue photos are resized to at most 1600 px and recompressed, which takes the image folder from 134.5 MB to 46.5 MB, and each venue's photos now sit in `public/images/venues/<venue-id>/NN.jpg`. A link to a raw photo path from the old layout no longer works.
+- The footer shows the date of the last commit instead of the date the page is opened.
+- The Content-Security-Policy is set in `index.html`, and `public/_headers` is removed.
+- The community files moved to `.github/`, the Code of Conduct is the official Contributor Covenant text, and the component folders are lowercase.
+- Vitest settings moved into `vite.config.ts`.
 
 ### Fixed
 
