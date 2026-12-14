@@ -1,24 +1,33 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
-import { Minus, Plus, ShoppingCart, Copy, Check } from "lucide-react";
+import { Minus, Plus, ShoppingCart, Copy, Check, ChevronDown, TriangleAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { STORAGE_KEYS } from "@/config/storage-keys.config";
-import { campWeekends } from "@/config/camp-weekends.config";
 import {
   DEFAULT_MEAL_PLAN,
   calculateShoppingList,
+  describeIngredient,
   shoppingListToText,
   type MealPlanInput,
 } from "@/lib/meal-calculator";
+import { MEAL_ITEMS, MEAL_TYPE_LABELS, SOURCE_NOTE, type MealItem } from "@/data/meal-plan";
 
-// ── LocalStorage persistence (same pattern as carousel/scroll state) ────
+// ── LocalStorage persistence (versioned: v1 had a different shape) ───────
+const count = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? Math.floor(v) : 0);
+
 function readSavedPlan(): MealPlanInput {
   try {
+    localStorage.removeItem(STORAGE_KEYS.mealPlanV1);
     const saved = localStorage.getItem(STORAGE_KEYS.mealPlan);
     if (!saved) return DEFAULT_MEAL_PLAN;
     const parsed = JSON.parse(saved) as Partial<MealPlanInput>;
-    return { ...DEFAULT_MEAL_PLAN, ...parsed };
+    const servings: Record<string, number> = {};
+    for (const item of MEAL_ITEMS) {
+      const n = count(parsed.servings?.[item.id]);
+      if (n > 0) servings[item.id] = n;
+    }
+    return { adults: count(parsed.adults), kids: count(parsed.kids), servings };
   } catch {
     return DEFAULT_MEAL_PLAN;
   }
@@ -32,12 +41,6 @@ function writeSavedPlan(plan: MealPlanInput) {
   }
 }
 
-function campWeekendDays(startDate: string, endDate: string): number {
-  const start = new Date(startDate);
-  const end = new Date(endDate);
-  return Math.round((end.getTime() - start.getTime()) / 86_400_000) + 1;
-}
-
 // ── Reusable number field with stepper buttons ───────────────────────────
 function NumberField({
   label,
@@ -45,8 +48,12 @@ function NumberField({
   onChange,
   max,
   suffix = "يوم",
+  tag,
+  bare,
 }: {
   label: string;
+  tag?: string;
+  bare?: boolean;
   value: number;
   onChange: (next: number) => void;
   max?: number;
@@ -54,8 +61,11 @@ function NumberField({
 }) {
   const clamp = (n: number) => Math.max(0, max !== undefined ? Math.min(n, max) : n);
   return (
-    <div className="flex items-center justify-between gap-3 py-2.5 border-b border-slate-100 last:border-b-0">
-      <span className="text-sm text-slate-700">{label}</span>
+    <div className={cn("flex items-center justify-between gap-3", !bare && "py-2.5 border-b border-slate-100 last:border-b-0")}>
+      <span className="text-sm text-slate-700">
+        {label}
+        {tag && <span className="ms-2 rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-600">{tag}</span>}
+      </span>
       <div className="flex items-center gap-1.5 shrink-0">
         <Button
           type="button"
@@ -106,6 +116,55 @@ function Card({ title, icon, children }: { title: string; icon: string; children
   );
 }
 
+function ItemRow({ item, times, onChange }: { item: MealItem; times: number; onChange: (n: number) => void }) {
+  const hasNote = item.ingredients.some((i) => i.kind === "per_person" && i.note);
+  return (
+    <li className="py-2.5 border-b border-slate-100 last:border-b-0">
+      <NumberField
+        label={item.name}
+        tag={MEAL_TYPE_LABELS[item.type]}
+        value={times}
+        onChange={onChange}
+        suffix="مرة"
+        bare
+      />
+      <details className="group mt-1">
+        <summary className="flex w-fit cursor-pointer list-none items-center gap-1 rounded-md py-1 text-xs font-medium text-sky-700 outline-none marker:hidden [&::-webkit-details-marker]:hidden focus-visible:ring-2 focus-visible:ring-sky-400/40">
+          <ChevronDown className="size-3.5 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
+          تفاصيل ومكونات {item.name}
+          {hasNote && <TriangleAlert className="size-3.5 text-amber-600" aria-label="فيه قيمة مشكوك فيها" />}
+        </summary>
+        <div className="mt-1.5 rounded-xl bg-slate-50 px-3 py-2.5 text-xs text-slate-600">
+          <p className="mb-2 text-slate-700">{item.description}</p>
+          <ul className="divide-y divide-slate-200/70">
+            {item.ingredients.map((ing) => (
+              <li key={ing.name} className="py-1.5">
+                <div className="flex justify-between gap-3">
+                  <span className="font-medium text-slate-700">{ing.name}</span>
+                  <span>{describeIngredient(ing)}</span>
+                </div>
+                {ing.kind === "per_person" && ing.note && (
+                  <p className="mt-1 flex gap-1 text-amber-800">
+                    <TriangleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                    {ing.note}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+          {item.extras.length > 0 && (
+            <p className="mt-2">
+              <span className="font-medium text-slate-700">محتاجين كمان (من غير كمية في المستند): </span>
+              {item.extras.join("، ")}
+            </p>
+          )}
+          <p className="mt-2 text-slate-500">المصدر: {SOURCE_NOTE}. الكميات لكل مرة بتتقدم لكل الأفراد.</p>
+        </div>
+      </details>
+    </li>
+  );
+}
+
 export function MealsPage() {
   const [plan, setPlan] = useState<MealPlanInput>(readSavedPlan);
   const [copied, setCopied] = useState(false);
@@ -114,32 +173,12 @@ export function MealsPage() {
     writeSavedPlan(plan);
   }, [plan]);
 
-  const set = useCallback(
-    <K extends keyof MealPlanInput>(field: K) =>
-      (value: number) => setPlan((prev) => ({ ...prev, [field]: value })),
-    [],
-  );
+  const setPeople = (field: "adults" | "kids") => (value: number) =>
+    setPlan((prev) => ({ ...prev, [field]: value }));
+  const setServings = (id: string) => (value: number) =>
+    setPlan((prev) => ({ ...prev, servings: { ...prev.servings, [id]: value } }));
 
   const totalPeople = plan.adults + plan.kids;
-
-  const applyWeekendDays = useCallback((weekendId: string) => {
-    const weekend = campWeekends.find((w) => w.id === weekendId);
-    if (!weekend) return;
-    const days = campWeekendDays(weekend.startDate, weekend.endDate);
-    setPlan((prev) => ({
-      ...prev,
-      breakfastDays: days,
-      lunchKoshariDays: Math.ceil(days / 2),
-      lunchBechamelDays: Math.floor(days / 2),
-      dinnerSandwichDays: Math.ceil(days / 2),
-      dinnerPotatoDays: Math.floor(days / 2),
-      snackWatermelonDays: days,
-      snackPopcornDays: days,
-      snackZalabyaDays: days,
-      snackCandyBarDays: days,
-    }));
-  }, []);
-
   const shoppingList = useMemo(() => calculateShoppingList(plan), [plan]);
 
   const handleCopy = useCallback(async () => {
@@ -149,7 +188,7 @@ export function MealsPage() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard API unavailable — user can still select the list manually
+      // Clipboard API unavailable: user can still select the list manually
     }
   }, [shoppingList, totalPeople]);
 
@@ -166,85 +205,30 @@ export function MealsPage() {
           🍽️ حاسبة وجبات المعسكر
         </h1>
         <p className="text-white text-sm mt-1">
-          حدد عدد الأفراد وعدد الأيام لكل وجبة، وهتلاقي قائمة التسوق جاهزة تحت
+          حدد عدد الأفراد، اختار الأكلات وكام مرة هتقدمها، وهتلاقي قائمة التسوق جاهزة تحت
         </p>
       </div>
 
-      {/* عدد الأفراد */}
-      <Card title="عدد الأفراد" icon="👥">
-        <NumberField label="كبار" value={plan.adults} onChange={set("adults")} suffix="فرد" />
-        <NumberField label="صغار" value={plan.kids} onChange={set("kids")} suffix="فرد" />
-
-        {campWeekends.length > 0 && (
-          <div className="pt-3 mt-1 border-t border-slate-100">
-            <label htmlFor="weekend-select" className="text-xs text-slate-500 block mb-1.5">
-              تعبئة تلقائية بعدد أيام أحد ويكندات المعسكر (تقدر تعدّل بعدها)
-            </label>
-            <select
-              id="weekend-select"
-              className="w-full text-sm border border-slate-200 rounded-lg px-2.5 py-2 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 bg-white"
-              defaultValue=""
-              onChange={(e) => {
-                if (e.target.value) applyWeekendDays(e.target.value);
-                e.target.value = "";
-              }}
-            >
-              <option value="" disabled>اختار ويكند...</option>
-              {campWeekends.map((w) => (
-                <option key={w.id} value={w.id}>{w.label}</option>
-              ))}
-            </select>
-          </div>
-        )}
+      <Card title="١. عدد الأفراد" icon="👥">
+        <NumberField label="كبار" value={plan.adults} onChange={setPeople("adults")} suffix="فرد" />
+        <NumberField label="صغار" value={plan.kids} onChange={setPeople("kids")} suffix="فرد" />
       </Card>
 
-      {/* الفطار */}
-      <Card title="الفطار" icon="🍳">
-        <NumberField label="فطار متكامل (بيض، جبن، فول، سوسيس، بطاطس)" value={plan.breakfastDays} onChange={set("breakfastDays")} />
+      <Card title="٢. الأكلات (كام مرة هتتقدم لكل الأفراد)" icon="🍴">
+        <ul>
+          {MEAL_ITEMS.map((item) => (
+            <ItemRow key={item.id} item={item} times={plan.servings[item.id] ?? 0} onChange={setServings(item.id)} />
+          ))}
+        </ul>
       </Card>
 
-      {/* الغداء */}
-      <Card title="الغداء" icon="🍛">
-        <NumberField label="كشري" value={plan.lunchKoshariDays} onChange={set("lunchKoshariDays")} />
-        <NumberField label="مكرونة بشاميل + فراخ" value={plan.lunchBechamelDays} onChange={set("lunchBechamelDays")} />
-      </Card>
-
-      {/* العشا */}
-      <Card title="العشا" icon="🌭">
-        <NumberField label="سندوتشات (برجر / هوت دوج)" value={plan.dinnerSandwichDays} onChange={set("dinnerSandwichDays")} />
-        {plan.dinnerSandwichDays > 0 && (
-          <div className="py-2.5 border-b border-slate-100">
-            <NumberField
-              label="منهم هياخدوا برجر (والباقي هوت دوج)"
-              value={plan.dinnerSandwichBurgerCount}
-              onChange={set("dinnerSandwichBurgerCount")}
-              max={totalPeople}
-              suffix="فرد"
-            />
-            <p className="text-xs text-slate-400 mt-1">
-              من إجمالي {totalPeople} فرد — {Math.max(totalPeople - plan.dinnerSandwichBurgerCount, 0)} هياخدوا هوت دوج
-            </p>
-          </div>
-        )}
-        <NumberField label="سندوتش بطاطس محمرة" value={plan.dinnerPotatoDays} onChange={set("dinnerPotatoDays")} />
-      </Card>
-
-      {/* سناكس */}
-      <Card title="سناكس" icon="🍿">
-        <NumberField label="بطيخ" value={plan.snackWatermelonDays} onChange={set("snackWatermelonDays")} />
-        <NumberField label="فشار" value={plan.snackPopcornDays} onChange={set("snackPopcornDays")} />
-        <NumberField label="زلابية" value={plan.snackZalabyaDays} onChange={set("snackZalabyaDays")} />
-        <NumberField label="حلاوة (بار)" value={plan.snackCandyBarDays} onChange={set("snackCandyBarDays")} />
-      </Card>
-
-      {/* قائمة التسوق */}
       <div className="bg-white rounded-2xl shadow-[var(--shadow-card)] border border-slate-200/60 px-4 py-3.5 mt-4">
         <div className="flex items-center justify-between gap-2 mb-3">
           <h2 className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
             <ShoppingCart className="size-4" aria-hidden />
-            قائمة التسوق
+            ٣. الملخص وقائمة التسوق
             {totalPeople > 0 && (
-              <span className="text-xs font-normal text-slate-400">({totalPeople} فرد)</span>
+              <span className="text-xs font-normal text-slate-500">({totalPeople} فرد)</span>
             )}
           </h2>
           <Button
@@ -261,20 +245,35 @@ export function MealsPage() {
         </div>
 
         {totalPeople === 0 ? (
-          <p className="text-sm text-slate-400 text-center py-6">
-            دخّل عدد الأفراد وعدد أيام الوجبات عشان تشوف قائمة التسوق
-          </p>
+          <p className="text-sm text-slate-500 text-center py-6">دخّل عدد الأفراد عشان تشوف القائمة</p>
         ) : shoppingList.items.length === 0 ? (
-          <p className="text-sm text-slate-400 text-center py-6">
-            محتاج تحدد عدد أيام لوجبة أو أكتر عشان تظهر القائمة
-          </p>
+          <p className="text-sm text-slate-500 text-center py-6">اختار أكلة واحدة على الأقل عشان تظهر القائمة</p>
         ) : (
           <>
+            <h3 className="text-xs font-semibold text-slate-500 mb-1">الأكلات المختارة</h3>
+            <ul className="divide-y divide-slate-100 mb-4">
+              {shoppingList.chosen.map((c) => (
+                <li key={c.id} className="flex items-center justify-between py-2 text-sm">
+                  <span className="text-slate-700">{c.name}</span>
+                  <span className="font-semibold text-slate-800">{c.times} {c.times === 1 ? "مرة" : "مرات"}</span>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="text-xs font-semibold text-slate-500 mb-1">قائمة التسوق</h3>
             <ul className="divide-y divide-slate-100">
               {shoppingList.items.map((item) => (
-                <li key={`${item.name}-${item.unit}`} className="flex items-center justify-between py-2 text-sm">
-                  <span className="text-slate-700">{item.name}</span>
-                  <span className="font-semibold text-sky-700">{item.display}</span>
+                <li key={`${item.name}-${item.unit}`} className="py-2 text-sm">
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-700">{item.name}</span>
+                    <span className="font-semibold text-sky-700">{item.display}</span>
+                  </div>
+                  {item.note && (
+                    <p className="mt-1 flex gap-1 text-xs text-amber-800">
+                      <TriangleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                      {item.note}
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>
@@ -288,9 +287,7 @@ export function MealsPage() {
                   {shoppingList.extras.map((extra) => (
                     <span
                       key={extra}
-                      className={cn(
-                        "inline-flex items-center px-2.5 py-1 bg-slate-100 rounded-lg text-xs text-slate-600",
-                      )}
+                      className={cn("inline-flex items-center px-2.5 py-1 bg-slate-100 rounded-lg text-xs text-slate-600")}
                     >
                       {extra}
                     </span>

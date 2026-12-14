@@ -1,11 +1,5 @@
 import {
-  BREAKFAST,
-  LUNCH_OPTIONS,
-  DINNER_SANDWICH_KINDS,
-  DINNER_SANDWICH_EXTRAS,
-  DINNER_POTATO,
-  SNACKS,
-  SNACK_EXTRAS,
+  MEAL_ITEMS,
   UNIT_LABELS,
   type Ingredient,
   type MealUnit,
@@ -14,35 +8,14 @@ import {
 export interface MealPlanInput {
   adults: number;
   kids: number;
-  breakfastDays: number;
-  lunchKoshariDays: number;
-  lunchBechamelDays: number;
-  dinnerSandwichDays: number;
-  dinnerSandwichBurgerCount: number; // out of (adults+kids), rest get hot dog
-  dinnerPotatoDays: number;
-  snackWatermelonDays: number;
-  snackPopcornDays: number;
-  snackZalabyaDays: number;
-  snackCandyBarDays: number;
+  // item id -> how many times it is served to everyone
+  servings: Record<string, number>;
 }
 
-export const DEFAULT_MEAL_PLAN: MealPlanInput = {
-  adults: 0,
-  kids: 0,
-  breakfastDays: 0,
-  lunchKoshariDays: 0,
-  lunchBechamelDays: 0,
-  dinnerSandwichDays: 0,
-  dinnerSandwichBurgerCount: 0,
-  dinnerPotatoDays: 0,
-  snackWatermelonDays: 0,
-  snackPopcornDays: 0,
-  snackZalabyaDays: 0,
-  snackCandyBarDays: 0,
-};
+export const DEFAULT_MEAL_PLAN: MealPlanInput = { adults: 0, kids: 0, servings: {} };
 
 interface Accumulator {
-  totals: Map<string, { name: string; unit: MealUnit; qty: number }>;
+  totals: Map<string, { name: string; unit: MealUnit; qty: number; note?: string }>;
   extras: Set<string>;
 }
 
@@ -50,32 +23,26 @@ function key(name: string, unit: MealUnit) {
   return `${name}__${unit}`;
 }
 
-function addQty(acc: Accumulator, name: string, unit: MealUnit, qty: number) {
+function addQty(acc: Accumulator, ing: Ingredient, qty: number) {
   if (qty <= 0) return;
-  const k = key(name, unit);
+  const k = key(ing.name, ing.unit);
+  const note = ing.kind === "per_person" ? ing.note : undefined;
   const existing = acc.totals.get(k);
-  if (existing) existing.qty += qty;
-  else acc.totals.set(k, { name, unit, qty });
+  if (existing) {
+    existing.qty += qty;
+    existing.note ??= note;
+  } else acc.totals.set(k, { name: ing.name, unit: ing.unit, qty, note });
 }
 
-// Adds a per_person/per_group ingredient scaled by `days` and a given
-// adult/kid headcount for that meal.
-function addIngredient(acc: Accumulator, ingredient: Ingredient, days: number, adults: number, kids: number) {
-  if (days <= 0) return;
-  if (ingredient.kind === "per_person") {
-    const perOccurrence = adults * ingredient.adultQty + kids * ingredient.childQty;
-    addQty(acc, ingredient.name, ingredient.unit, perOccurrence * days);
+function addIngredient(acc: Accumulator, ing: Ingredient, times: number, adults: number, kids: number) {
+  if (times <= 0) return;
+  if (ing.kind === "per_person") {
+    addQty(acc, ing, (adults * ing.adultQty + kids * ing.childQty) * times);
   } else {
     const people = adults + kids;
     if (people <= 0) return;
-    const batches = Math.ceil(people / ingredient.peoplePerBatch);
-    addQty(acc, ingredient.name, ingredient.unit, batches * ingredient.qtyPerBatch * days);
+    addQty(acc, ing, Math.ceil(people / ing.peoplePerBatch) * ing.qtyPerBatch * times);
   }
-}
-
-function addExtras(acc: Accumulator, extras: string[], days: number) {
-  if (days <= 0) return;
-  for (const extra of extras) acc.extras.add(extra);
 }
 
 export interface ShoppingListItem {
@@ -83,9 +50,17 @@ export interface ShoppingListItem {
   unit: MealUnit;
   qty: number;
   display: string;
+  note?: string;
+}
+
+export interface ChosenItem {
+  id: string;
+  name: string;
+  times: number;
 }
 
 export interface ShoppingList {
+  chosen: ChosenItem[];
   items: ShoppingListItem[];
   extras: string[];
   totalPeople: number;
@@ -94,52 +69,47 @@ export interface ShoppingList {
 export function calculateShoppingList(input: MealPlanInput): ShoppingList {
   const acc: Accumulator = { totals: new Map(), extras: new Set() };
   const { adults, kids } = input;
+  const chosen: ChosenItem[] = [];
 
-  // فطار
-  for (const ing of BREAKFAST.ingredients) addIngredient(acc, ing, input.breakfastDays, adults, kids);
-  addExtras(acc, BREAKFAST.extras, input.breakfastDays);
-
-  // غداء
-  const koshari = LUNCH_OPTIONS.find((o) => o.id === "lunch-koshari")!;
-  const bechamel = LUNCH_OPTIONS.find((o) => o.id === "lunch-bechamel")!;
-  for (const ing of koshari.ingredients) addIngredient(acc, ing, input.lunchKoshariDays, adults, kids);
-  addExtras(acc, koshari.extras, input.lunchKoshariDays);
-  for (const ing of bechamel.ingredients) addIngredient(acc, ing, input.lunchBechamelDays, adults, kids);
-  addExtras(acc, bechamel.extras, input.lunchBechamelDays);
-
-  // عشا — سندوتشات (برجر / هوت دوج بنسبة قابلة للتعديل)
-  const totalPeople = adults + kids;
-  const burgerCount = Math.min(Math.max(input.dinnerSandwichBurgerCount, 0), totalPeople);
-  const hotdogCount = totalPeople - burgerCount;
-  const burger = DINNER_SANDWICH_KINDS.find((k) => k.id === "burger")!;
-  const hotdog = DINNER_SANDWICH_KINDS.find((k) => k.id === "hotdog")!;
-  for (const ing of burger.ingredients) addIngredient(acc, ing, input.dinnerSandwichDays, burgerCount, 0);
-  for (const ing of hotdog.ingredients) addIngredient(acc, ing, input.dinnerSandwichDays, hotdogCount, 0);
-  addExtras(acc, DINNER_SANDWICH_EXTRAS, input.dinnerSandwichDays);
-
-  for (const ing of DINNER_POTATO.ingredients) addIngredient(acc, ing, input.dinnerPotatoDays, adults, kids);
-  addExtras(acc, DINNER_POTATO.extras, input.dinnerPotatoDays);
-
-  // سناكس
-  addIngredient(acc, SNACKS.watermelon, input.snackWatermelonDays, adults, kids);
-  addIngredient(acc, SNACKS.popcorn, input.snackPopcornDays, adults, kids);
-  addExtras(acc, SNACK_EXTRAS.popcorn, input.snackPopcornDays);
-  for (const ing of SNACKS.zalabya) addIngredient(acc, ing, input.snackZalabyaDays, adults, kids);
-  addExtras(acc, SNACK_EXTRAS.zalabya, input.snackZalabyaDays);
-  addIngredient(acc, SNACKS.candyBar, input.snackCandyBarDays, adults, kids);
+  for (const item of MEAL_ITEMS) {
+    const times = input.servings[item.id] ?? 0;
+    if (times <= 0) continue;
+    chosen.push({ id: item.id, name: item.name, times });
+    for (const ing of item.ingredients) addIngredient(acc, ing, times, adults, kids);
+    for (const extra of item.extras) acc.extras.add(extra);
+  }
 
   const items: ShoppingListItem[] = Array.from(acc.totals.values())
-    .map(({ name, unit, qty }) => ({ name, unit, qty, display: formatQuantity(unit, qty) }))
+    .map(({ name, unit, qty, note }) => ({ name, unit, qty, display: formatQuantity(unit, qty), note }))
     .sort((a, b) => a.name.localeCompare(b.name, "ar"));
 
   return {
+    chosen,
     items,
     extras: Array.from(acc.extras).sort((a, b) => a.localeCompare(b, "ar")),
-    totalPeople,
+    totalPeople: adults + kids,
   };
 }
 
 // ── Presentation ─────────────────────────────────────────────────────────
+
+function amount(unit: MealUnit, qty: number): string {
+  if (unit === "g") return `${round(qty, 3)} جرام`;
+  if (unit === "ml") return `${round(qty, 3)} مل`;
+  return `${round(qty, 3)} ${UNIT_LABELS[unit].plural}`;
+}
+
+// Plain-words rule for one ingredient, shown in the per-item disclosure.
+export function describeIngredient(ing: Ingredient): string {
+  if (ing.kind === "per_group") {
+    return `${amount(ing.unit, ing.qtyPerBatch)} لكل ${ing.peoplePerBatch} فرد`;
+  }
+  if (ing.unit === "quarter_chicken" && ing.adultQty === ing.childQty && ing.adultQty === 0.25) {
+    return "ربع فرخة لكل 4 أفراد";
+  }
+  if (ing.adultQty === ing.childQty) return `${amount(ing.unit, ing.adultQty)} للفرد`;
+  return `${amount(ing.unit, ing.adultQty)} للكبير، ${amount(ing.unit, ing.childQty)} للصغير`;
+}
 
 const DISCRETE_UNITS: MealUnit[] = ["piece", "loaf"];
 
@@ -147,7 +117,7 @@ export function formatQuantity(unit: MealUnit, qty: number): string {
   if (unit === "g") {
     return qty >= 1000
       ? `${round(qty / 1000, 2)} كجم`
-      : `${round(qty, 0)} جرام`;
+      : `${round(qty, qty < 10 ? 2 : 0)} جرام`;
   }
   if (unit === "ml") {
     return qty >= 1000
@@ -176,8 +146,11 @@ export function shoppingListToText(list: ShoppingList, planLabel: string): strin
   lines.push(`🛒 قائمة تسوق المعسكر — ${planLabel}`);
   lines.push(`👥 إجمالي الأفراد: ${list.totalPeople}`);
   lines.push("");
+  lines.push("الأكلات المختارة:");
+  for (const c of list.chosen) lines.push(`- ${c.name}: ${c.times} ${c.times === 1 ? "مرة" : "مرات"}`);
+  lines.push("");
   lines.push("المكونات:");
-  for (const item of list.items) lines.push(`- ${item.name}: ${item.display}`);
+  for (const item of list.items) lines.push(`- ${item.name}: ${item.display}${item.note ? " (⚠ قيمة مشكوك فيها)" : ""}`);
   if (list.extras.length > 0) {
     lines.push("");
     lines.push("محتاجين كمان (بدون كمية محددة بالوصفة):");
