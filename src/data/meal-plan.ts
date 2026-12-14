@@ -19,8 +19,6 @@ export interface PerPersonIngredient {
   adultQty: number;
   childQty: number;
   unit: MealUnit;
-  // Honest flag shown next to the ingredient when the source value looks wrong.
-  note?: string;
 }
 
 // A per-group ingredient — one batch covers `peoplePerBatch` people
@@ -62,8 +60,7 @@ const perPerson = (
   adultQty: number,
   childQty: number,
   unit: MealUnit,
-  note?: string,
-): PerPersonIngredient => ({ kind: "per_person", name, adultQty, childQty, unit, ...(note ? { note } : {}) });
+): PerPersonIngredient => ({ kind: "per_person", name, adultQty, childQty, unit });
 
 const perGroup = (
   name: string,
@@ -74,7 +71,6 @@ const perGroup = (
 
 export const SOURCE_NOTE = "من مستند وجبات المعسكر";
 
-export const SALSA_NOTE = "الرقم كما في المستند، وغالبًا خطأ في الوحدة. راجعه قبل الشراء.";
 
 // Listed in the order they are eaten during the day.
 export const MEAL_ITEMS: MealItem[] = [
@@ -105,7 +101,8 @@ export const MEAL_ITEMS: MealItem[] = [
       perPerson("شعرية", 37.5, 25, "g"),
       perPerson("عدس بجبة", 18.75, 12.5, "g"),
       perPerson("حمص شام", 18.75, 12.5, "g"),
-      perPerson("صلصة", 0.1125, 0.075, "g", SALSA_NOTE),
+      // Corrected from the source's 0.1125/0.075 (kg written as g) on 2026-12-14 at Andrew's word.
+      perPerson("صلصة", 112.5, 75, "g"),
       perPerson("توم مفروم", 9.375, 6.25, "g"),
     ],
     extras: ["خل", "زيت", "فلفل أسود", "كمون", "كسبرة", "شطة", "ورق لورا", "حبهان", "فلفل أبيض", "ملح", "طماطم", "بصل أبيض"],

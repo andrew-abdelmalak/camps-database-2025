@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
-import { Minus, Plus, ShoppingCart, Copy, Check, ChevronDown, TriangleAlert } from "lucide-react";
+import { Minus, Plus, ShoppingCart, Copy, Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { STORAGE_KEYS } from "@/config/storage-keys.config";
@@ -114,7 +114,6 @@ function Card({ title, icon, children }: { title: string; icon: string; children
 }
 
 function ItemRow({ item, times, onChange }: { item: MealItem; times: number; onChange: (n: number) => void }) {
-  const hasNote = item.ingredients.some((i) => i.kind === "per_person" && i.note);
   return (
     <li className="py-2.5 border-b border-slate-100 last:border-b-0">
       <NumberField
@@ -129,7 +128,6 @@ function ItemRow({ item, times, onChange }: { item: MealItem; times: number; onC
         <summary aria-label={`مكونات ${item.name}`} className="flex w-fit cursor-pointer list-none items-center gap-1 rounded-md py-1 text-sm font-medium text-sky-700 outline-none marker:hidden [&::-webkit-details-marker]:hidden focus-visible:ring-2 focus-visible:ring-sky-400/40">
           <ChevronDown className="size-3.5 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
           المكونات
-          {hasNote && <TriangleAlert className="size-3.5 text-amber-600" aria-label="فيه قيمة مشكوك فيها" />}
         </summary>
         <div className="mt-1.5 rounded-xl bg-slate-50 px-3 py-2.5 text-sm text-slate-700">
           <p className="mb-2 text-slate-800">{item.description}</p>
@@ -140,12 +138,6 @@ function ItemRow({ item, times, onChange }: { item: MealItem; times: number; onC
                   <span className="font-medium text-slate-700">{ing.name}</span>
                   <span>{describeIngredient(ing)}</span>
                 </div>
-                {ing.kind === "per_person" && ing.note && (
-                  <p className="mt-1 flex gap-1 text-amber-800">
-                    <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-                    {ing.note}
-                  </p>
-                )}
               </li>
             ))}
           </ul>
@@ -262,9 +254,6 @@ export function MealsPage() {
                   <div className="flex items-center justify-between">
                     <span className="text-slate-700">
                       {item.name}
-                      {item.note && (
-                        <TriangleAlert className="ms-1.5 inline size-4 text-amber-700" role="img" aria-label="قيمة مشكوك فيها، راجع تفاصيل الأكلة" />
-                      )}
                     </span>
                     <span className="font-semibold text-sky-700">{item.display}</span>
                   </div>
