@@ -33,10 +33,8 @@ describe("calculateShoppingList", () => {
     expect(find(l, "عيش فينو")?.qty).toBe(30);
   });
 
-  it("keeps the koshari salsa value as in the source and flags it", () => {
-    const salsa = find(calculateShoppingList(plan({ koshari: 1 }, 1, 0)), "صلصة");
-    expect(salsa?.qty).toBeCloseTo(0.1125);
-    expect(salsa?.note).toBeTruthy();
+  it("uses the corrected koshari salsa quantity (kg written as g in the source)", () => {
+    expect(find(calculateShoppingList(plan({ koshari: 1 }, 1, 1)), "صلصة")?.qty).toBe(112.5 + 75);
   });
 
   it("lists chosen items first in the copy text", () => {

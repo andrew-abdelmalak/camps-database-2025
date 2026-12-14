@@ -15,7 +15,7 @@ export interface MealPlanInput {
 export const DEFAULT_MEAL_PLAN: MealPlanInput = { adults: 0, kids: 0, servings: {} };
 
 interface Accumulator {
-  totals: Map<string, { name: string; unit: MealUnit; qty: number; note?: string }>;
+  totals: Map<string, { name: string; unit: MealUnit; qty: number }>;
   extras: Set<string>;
 }
 
@@ -26,12 +26,9 @@ function key(name: string, unit: MealUnit) {
 function addQty(acc: Accumulator, ing: Ingredient, qty: number) {
   if (qty <= 0) return;
   const k = key(ing.name, ing.unit);
-  const note = ing.kind === "per_person" ? ing.note : undefined;
   const existing = acc.totals.get(k);
-  if (existing) {
-    existing.qty += qty;
-    existing.note ??= note;
-  } else acc.totals.set(k, { name: ing.name, unit: ing.unit, qty, note });
+  if (existing) existing.qty += qty;
+  else acc.totals.set(k, { name: ing.name, unit: ing.unit, qty });
 }
 
 function addIngredient(acc: Accumulator, ing: Ingredient, times: number, adults: number, kids: number) {
@@ -50,7 +47,6 @@ export interface ShoppingListItem {
   unit: MealUnit;
   qty: number;
   display: string;
-  note?: string;
 }
 
 export interface ChosenItem {
@@ -80,7 +76,7 @@ export function calculateShoppingList(input: MealPlanInput): ShoppingList {
   }
 
   const items: ShoppingListItem[] = Array.from(acc.totals.values())
-    .map(({ name, unit, qty, note }) => ({ name, unit, qty, display: formatQuantity(unit, qty), note }))
+    .map(({ name, unit, qty }) => ({ name, unit, qty, display: formatQuantity(unit, qty) }))
     .sort((a, b) => a.name.localeCompare(b.name, "ar"));
 
   return {
@@ -153,7 +149,7 @@ export function shoppingListToText(list: ShoppingList, planLabel: string): strin
   for (const c of list.chosen) lines.push(`- ${c.name}: ${c.times} ${c.times === 1 ? "مرة" : "مرات"}`);
   lines.push("");
   lines.push("المكونات:");
-  for (const item of list.items) lines.push(`- ${item.name}: ${item.display}${item.note ? " (⚠ قيمة مشكوك فيها)" : ""}`);
+  for (const item of list.items) lines.push(`- ${item.name}: ${item.display}`);
   if (list.extras.length > 0) {
     lines.push("");
     lines.push("محتاجين كمان (بدون كمية محددة بالوصفة):");
