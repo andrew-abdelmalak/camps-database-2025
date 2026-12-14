@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { MEAL_ITEMS } from "@/data/meal-plan";
 import { DEFAULT_MEAL_PLAN, calculateShoppingList, shoppingListToText } from "@/lib/meal-calculator";
 
 const plan = (servings: Record<string, number>, adults = 10, kids = 5) => ({ adults, kids, servings });
@@ -42,5 +43,18 @@ describe("calculateShoppingList", () => {
     const t = shoppingListToText(calculateShoppingList(plan({ burger: 2 })), "15 فرد");
     expect(t.indexOf("الأكلات المختارة")).toBeLessThan(t.indexOf("المكونات"));
     expect(t).toContain("سندوتش برجر: 2 مرات");
+  });
+});
+
+describe("item order", () => {
+  it("is sorted by time of day eaten and the summary follows it", () => {
+    expect(MEAL_ITEMS.map((i) => i.id)).toEqual([
+      "breakfast", "koshari", "bechamel", "burger", "hotdog", "potato-sandwich",
+      "watermelon", "popcorn", "zalabya", "candy-bar",
+    ]);
+    const all = Object.fromEntries(MEAL_ITEMS.map((i) => [i.id, 1]));
+    expect(calculateShoppingList({ adults: 1, kids: 0, servings: all }).chosen.map((c) => c.id)).toEqual(
+      MEAL_ITEMS.map((i) => i.id),
+    );
   });
 });
