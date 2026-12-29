@@ -18,7 +18,6 @@ const count = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v 
 
 function readSavedPlan(): MealPlanInput {
   try {
-    localStorage.removeItem(STORAGE_KEYS.mealPlanV1);
     const saved = localStorage.getItem(STORAGE_KEYS.mealPlan);
     if (!saved) return DEFAULT_MEAL_PLAN;
     const parsed = JSON.parse(saved) as Partial<MealPlanInput>;
