@@ -21,7 +21,7 @@ React + TypeScript app for browsing, comparing, and planning camp venues for the
 - **Venue directory**: location-filter tabs, Arabic/Franco/English search, masonry venue cards.
 - **Locked venue data structure**: every card and detail page renders the same fixed field set (location, phones, links, accommodation type, facilities on the card; minimum booking size, full pricing, kitchen/bathroom detail, road access, and nearby services on the detail page). See `src/config/display.config.ts` for the shared formatters and `src/data/schema.ts` for the field definitions.
 - **Per-venue image carousel + lightbox**: spring-driven, swipeable (1:1 drag tracking with velocity-based commit), directional slide transitions, full keyboard/focus-trap support in the lightbox.
-- **Meal planner + shopping list** (`/meals`): per-person ration calculator (adult/child scaling) for breakfast, two lunch options, two dinner options (with a burger/hot-dog split), and snacks. Produces a consolidated, unit-converted shopping list with a copy-to-clipboard export. Recipe data lives in `src/data/meal-plan.ts`; aggregation logic in `src/lib/meal-calculator.ts`.
+- **Meal planner + shopping list** (`/meals`): per-person ration calculator (adult/child scaling) in a flat list ordered by time of day eaten, with separate burger and hot dog items alongside breakfast, koshari, bechamel, potato sandwiches, and snacks. Produces a consolidated, unit-converted shopping list with a copy-to-clipboard export. Recipe data lives in `src/data/meal-plan.ts`; aggregation logic in `src/lib/meal-calculator.ts`.
 - **Accessibility**: `prefers-reduced-motion`, `prefers-reduced-transparency`, and `prefers-contrast` support; zero axe violations; skip-to-content link; focus trap in the image lightbox.
 - **Scroll and carousel position restoration** through `localStorage`.
 
@@ -121,7 +121,7 @@ GitHub Actions builds the Vite app and publishes `dist/` to GitHub Pages on push
 - 11 of the 62 venues have photos.
 - The app is not a service-worker or installable offline app. It needs a network connection on first load, and it loads fonts from Google Fonts.
 - GitHub Pages cannot set HTTP headers, so the Content-Security-Policy is set with a `<meta http-equiv>` tag in `index.html`. `frame-ancestors` and `X-Frame-Options` cannot be set that way and are not applied.
-- The meal planner uses fixed recipes from `src/data/meal-plan.ts`, and the weekend list in `src/config/camp-weekends.config.ts` holds 2026 dates.
+- The meal planner uses fixed recipes from `src/data/meal-plan.ts`. Saved plans from v1 (`campsdb_meal_plan_v1`) remain untouched in `localStorage` and do not transfer automatically into v2 (`campsdb_meal_plan_v2`). The unused `src/config/camp-weekends.config.ts` file still holds 2026 dates.
 
 ## License
 
